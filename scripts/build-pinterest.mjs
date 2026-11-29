@@ -45,6 +45,18 @@ const TABLERO = {
   '16': 'Gasolineras baratas en el País Vasco', '17': 'Gasolineras baratas en La Rioja', '18': 'Gasolineras baratas en Ceuta y Melilla',
   '19': 'Gasolineras baratas en Ceuta y Melilla'
 };
+// Nombre del tablero -> ID de Pinterest (cuenta gasolcitys; leídos con la conexión de Make el 29-nov-2026)
+const TABLERO_ID = {
+  'Gasolineras baratas en Andalucía': '284149126428949313', 'Gasolineras baratas en Aragón': '284149126428949318',
+  'Gasolineras baratas en Asturias': '284149126428949321', 'Gasolineras baratas en Baleares': '284149126428949324',
+  'Gasolineras baratas en Canarias': '284149126428949326', 'Gasolineras baratas en Cantabria': '284149126428949328',
+  'Gasolineras baratas en Castilla y León': '284149126428949337', 'Gasolineras baratas en Castilla-La Mancha': '284149126428949332',
+  'Gasolineras baratas en Cataluña': '284149126428949339', 'Gasolineras baratas en Ceuta y Melilla': '284149126428949367',
+  'Gasolineras baratas en el País Vasco': '284149126428949356', 'Gasolineras baratas en Extremadura': '284149126428949342',
+  'Gasolineras baratas en Galicia': '284149126428949345', 'Gasolineras baratas en la Comunidad Valenciana': '284149126428949340',
+  'Gasolineras baratas en la Región de Murcia': '284149126428949350', 'Gasolineras baratas en La Rioja': '284149126428949362',
+  'Gasolineras baratas en Madrid': '284149126428949346', 'Gasolineras baratas en Navarra': '284149126428949353'
+};
 
 const leerJSON = async (f, d) => { try { return JSON.parse(await readFile(f, 'utf8')); } catch { return d; } };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -233,13 +245,13 @@ const items = [
   }))
 ];
 
-/* ---------- pines de hoy (los publica en Pinterest un flujo de Pipedream con la integración oficial) ---------- */
-// Pipedream lee gasolcitys.com/pinterest/hoy.json a diario y crea cada pin en su tablero. El RSS de Pinterest dejó de
+/* ---------- pines de hoy (los publica en Pinterest un escenario de Make con la integración oficial) ---------- */
+// Make («Pinterest GasolCitys: pines del día», 10:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
 // publicar a partir del 27-nov-2026 (descarta entradas sin avisar), así que los feeds se quedan congelados.
 await mkdir(DIR_FEEDS, { recursive: true });
 await writeFile(new URL('hoy.json', DIR_FEEDS), JSON.stringify({
   dia: datos.dia,
-  pines: items.filter(it => it.dia === datos.dia).map(it => ({ tablero: TABLERO[it.ccaa] || '', comunidad: CCAA[it.ccaa][0], titulo: it.titulo.slice(0, 100), descripcion: it.desc.slice(0, 500), enlace: it.link, imagen: it.img }))
+  pines: items.filter(it => it.dia === datos.dia).map(it => ({ tablero: TABLERO[it.ccaa] || '', tablero_id: TABLERO_ID[TABLERO[it.ccaa]] || '', comunidad: CCAA[it.ccaa][0], titulo: it.titulo.slice(0, 100), descripcion: it.desc.slice(0, 500), enlace: it.link, imagen: it.img }))
 }, null, 1));
 
 /* ---------- feeds por comunidad (congelados: solo las entradas que ya publicó Pinterest) ---------- */

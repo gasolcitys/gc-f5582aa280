@@ -3,6 +3,7 @@
  "pines": [
   {
    "tablero": "Gasolineras baratas en Aragón",
+   "tablero_id": "284149126428949318",
    "comunidad": "Aragón",
    "titulo": "Gasolina más barata hoy en la provincia de Teruel: 1,190 €/l",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Teruel está a 1,190 €/l en Bonarea (Avenida Zaragoza, 75, Alcañiz), frente a una media de 1,490 €/l; el diésel más barato, a 1,299 €/l (media 1,735 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 15,00 € frente a la media. Mira las 69 gasolineras de la provincia de Teruel con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -11,6 +12,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Castilla-La Mancha",
+   "tablero_id": "284149126428949332",
    "comunidad": "Castilla-La Mancha",
    "titulo": "Dónde repostar más barato en la provincia de Toledo hoy (29 de noviembre)",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Toledo está a 1,297 €/l en Henergy (Carretera Cm4008a (Ugena-Carranque) km. 3, Ugena), frente a una media de 1,497 €/l; el diésel más barato, a 1,529 €/l (media 1,749 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 10,00 € frente a la media. Mira las 242 gasolineras de la provincia de Toledo con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -19,6 +21,7 @@
   },
   {
    "tablero": "Gasolineras baratas en la Comunidad Valenciana",
+   "tablero_id": "284149126428949340",
    "comunidad": "Comunidad Valenciana",
    "titulo": "Precio de la gasolina hoy en la provincia de Valencia, 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Valencia está a 1,199 €/l en Ballenoil (Poligono Manzana A, P.I. de Castilla, s/n, Cheste), frente a una media de 1,477 €/l; el diésel más barato, a 1,479 €/l (media 1,688 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 13,90 € frente a la media. Mira las 644 gasolineras de la provincia de Valencia con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -27,6 +30,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Castilla y León",
+   "tablero_id": "284149126428949337",
    "comunidad": "Castilla y León",
    "titulo": "Gasolineras más baratas de la provincia de Valladolid · 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Valladolid está a 1,199 €/l en Espanoil (Avenida Burgos, 50), frente a una media de 1,485 €/l; el diésel más barato, a 1,499 €/l (media 1,719 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 14,30 € frente a la media. Mira las 152 gasolineras de la provincia de Valladolid con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -35,6 +39,7 @@
   },
   {
    "tablero": "Gasolineras baratas en el País Vasco",
+   "tablero_id": "284149126428949356",
    "comunidad": "País Vasco",
    "titulo": "Gasolina más barata hoy en la provincia de Vizcaya: 1,219 €/l",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Vizcaya está a 1,219 €/l en Ballenoil (Carretera N-634 km. 76,4, Berriz-Olakueta, Berriz), frente a una media de 1,488 €/l; el diésel más barato, a 1,515 €/l (media 1,731 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 13,45 € frente a la media. Mira las 131 gasolineras de la provincia de Vizcaya con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -43,6 +48,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Castilla y León",
+   "tablero_id": "284149126428949337",
    "comunidad": "Castilla y León",
    "titulo": "Dónde repostar más barato en la provincia de Zamora hoy (29 de noviembre)",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Zamora está a 1,370 €/l en Agrinza (Cm Herrado s/n, Villalpando), frente a una media de 1,507 €/l; el diésel más barato, a 1,569 €/l (media 1,727 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 6,85 € frente a la media. Mira las 88 gasolineras de la provincia de Zamora con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -51,6 +57,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Aragón",
+   "tablero_id": "284149126428949318",
    "comunidad": "Aragón",
    "titulo": "Precio de la gasolina hoy en la provincia de Zaragoza, 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Zaragoza está a 1,179 €/l en Family Energy (Ronda Canal Imperial de Aragon, 8, Garrapinillos), frente a una media de 1,469 €/l; el diésel más barato, a 1,399 €/l (media 1,706 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 14,50 € frente a la media. Mira las 234 gasolineras de la provincia de Zaragoza con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de…",
@@ -59,6 +66,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Galicia",
+   "tablero_id": "284149126428949345",
    "comunidad": "Galicia",
    "titulo": "Gasolineras más baratas de la provincia de A Coruña · 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de A Coruña está a 1,189 €/l en Petroprix (Lugar a Telva, 6, Telva (A), Cambre), frente a una media de 1,484 €/l; el diésel más barato, a 1,489 €/l (media 1,738 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 14,75 € frente a la media. Mira las 288 gasolineras de la provincia de A Coruña con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -67,6 +75,7 @@
   },
   {
    "tablero": "Gasolineras baratas en el País Vasco",
+   "tablero_id": "284149126428949356",
    "comunidad": "País Vasco",
    "titulo": "Gasolina más barata hoy en la provincia de Álava: 1,316 €/l",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Álava está a 1,316 €/l en Eroski (Poligono Sui 1, (C.C. Eroski), 1, Ribabellosa, Ribera Baja), frente a una media de 1,511 €/l; el diésel más barato, a 1,498 €/l (media 1,741 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 9,75 € frente a la media. Mira las 72 gasolineras de la provincia de Álava con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -75,6 +84,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Castilla-La Mancha",
+   "tablero_id": "284149126428949332",
    "comunidad": "Castilla-La Mancha",
    "titulo": "Dónde repostar más barato en la provincia de Albacete hoy (29 de noviembre)",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Albacete está a 1,239 €/l en LA Remediadora (Alfredo Atienza, 149-151, Roda (La), La Roda), frente a una media de 1,504 €/l; el diésel más barato, a 1,469 €/l (media 1,738 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 13,25 € frente a la media. Mira las 152 gasolineras de la provincia de Albacete con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -83,6 +93,7 @@
   },
   {
    "tablero": "Gasolineras baratas en la Comunidad Valenciana",
+   "tablero_id": "284149126428949340",
    "comunidad": "Comunidad Valenciana",
    "titulo": "Precio de la gasolina hoy en la provincia de Alicante, 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Alicante está a 1,199 €/l en Ballenoil (Avenida Marina Baixa, 106, Nucia (La), La Nucia), frente a una media de 1,517 €/l; el diésel más barato, a 1,497 €/l (media 1,721 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 15,90 € frente a la media. Mira las 478 gasolineras de la provincia de Alicante con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -91,6 +102,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Andalucía",
+   "tablero_id": "284149126428949313",
    "comunidad": "Andalucía",
    "titulo": "Gasolineras más baratas de la provincia de Almería · 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Almería está a 1,237 €/l en Coprohnijar S.C.A. (Paraje Cañada Mena, Parcelas 10-11, 10, San Isidro de Nijar, Níjar), frente a una media de 1,470 €/l; el diésel más barato, a 1,499 €/l (media 1,719 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 11,65 € frente a la media. Mira las 230 gasolineras de la provincia de Almería con sus precios oficiales de hoy y descarga GasolCitys, la app…",
@@ -99,6 +111,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Asturias",
+   "tablero_id": "284149126428949321",
    "comunidad": "Asturias",
    "titulo": "Gasolina más barata hoy en Asturias: 1,399 €/l",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de Asturias está a 1,399 €/l en A. G. (Avda. Principal, 37, Piedras Blancas, Castrillón), frente a una media de 1,557 €/l; el diésel más barato, a 1,599 €/l (media 1,782 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 7,90 € frente a la media. Mira las 241 gasolineras de Asturias con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -107,6 +120,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Castilla y León",
+   "tablero_id": "284149126428949337",
    "comunidad": "Castilla y León",
    "titulo": "Dónde repostar más barato en la provincia de Ávila hoy (29 de noviembre)",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Ávila está a 1,399 €/l en Repostar (N-Vi km 101,3, Sanchidrián), frente a una media de 1,550 €/l; el diésel más barato, a 1,599 €/l (media 1,767 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 7,55 € frente a la media. Mira las 72 gasolineras de la provincia de Ávila con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
@@ -115,6 +129,7 @@
   },
   {
    "tablero": "Gasolineras baratas en Extremadura",
+   "tablero_id": "284149126428949342",
    "comunidad": "Extremadura",
    "titulo": "Precio de la gasolina hoy en la provincia de Badajoz, 29 de noviembre",
    "descripcion": "Domingo 29 de noviembre: la gasolina 95 más barata de la provincia de Badajoz está a 1,229 €/l en Ballenoil (Avenida Extremadura, 76, Calamonte), frente a una media de 1,503 €/l; el diésel más barato, a 1,519 €/l (media 1,749 €/l). Llenar un depósito de 50 litros de gasolina 95 en la más barata ahorra 13,70 € frente a la media. Mira las 283 gasolineras de la provincia de Badajoz con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.",
