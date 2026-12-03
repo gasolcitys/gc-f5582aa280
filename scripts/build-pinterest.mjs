@@ -95,34 +95,77 @@ const mismoDia = estado.dia === datos.dia && estado.ip0 != null;
 const ip0 = mismoDia ? estado.ip0 : estado.ip, im0 = mismoDia ? estado.im0 : estado.im;
 const hoyToca = [...turno(provs, ip0, ritmo.prov), ...turno(munis, im0, ritmo.mun)];
 
-/* ---------- textos del pin (van cambiando para no repetir siempre lo mismo) ---------- */
-const DIAS_CORTOS = { lunes: 'lun', martes: 'mar', miércoles: 'mié', jueves: 'jue', viernes: 'vie', sábado: 'sáb', domingo: 'dom' };
+/* ---------- formato y color de cada pin ---------- */
+// Consejos de Pinterest (dic-2026): pines prácticos que ayuden a hacer algo en la vida real, 2:3 (1000×1500) y
+// descripciones útiles. Por eso cada pin es una de tres piezas «guardables» (no un parte de precios del día):
+//   ahorro   → dónde repostar más barato y cuánto ahorras
+//   deposito → cuánto cuesta llenar el depósito (40/50/60 l) y cuánto ahorras al año
+//   trucos   → 5 trucos para gastar menos, el primero con la gasolinera más barata del sitio
+// y lleva uno de tres colores, para que el perfil no sea una fila de pines clónicos. La fecha va en pequeño.
+const FORMATOS = ['ahorro', 'deposito', 'trucos'];
+const TEMAS = [
+  { id: 'azul', bg: ['#2F6FD6', '#1F4F9C', '#1A4589'], tinta: '#FFFFFF', suave: '#CFE0FA', sub: '#C9D8F2', acento: '#FFC531', pie: '#0B2350', logo: '#FFFFFF', borde: null },
+  { id: 'verde', bg: ['#169A78', '#0F6E58', '#0B5546'], tinta: '#FFFFFF', suave: '#D3F2E7', sub: '#BFE6D8', acento: '#FFC531', pie: '#06352C', logo: '#FFFFFF', borde: null },
+  { id: 'crema', bg: ['#FFF6DD', '#FFEDBD', '#FFE29A'], tinta: '#0B2350', suave: '#7A5A12', sub: '#6B5A2E', acento: '#D2400F', pie: '#0B2350', logo: '#0B2350', borde: '#F1D58C' }
+];
+const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+function diseno(x, k) {
+  const h = hash(x.url);
+  return { k, formato: FORMATOS[(h + k) % FORMATOS.length], tema: TEMAS[(hash(x.url + '·tema') + k) % TEMAS.length] };
+}
+
+/* ---------- textos del pin ---------- */
 function quien(x) {
   if (x.tipo === 'municipio') return { corto: x.nombre, largo: x.capital && x.nombre === x.prov ? `${x.nombre} capital` : `${x.nombre} (${x.prov})`, sub: x.capital ? `Capital de provincia` : `Provincia de ${x.prov}` };
   if (x.tipo === 'provincia') return { corto: x.nombre, largo: `la provincia de ${x.nombre}`, sub: 'Toda la provincia' };
   if (x.tipo === 'comunidad') return { corto: x.nombre, largo: x.nombre, sub: 'Toda la comunidad' };
   return { corto: x.nombre, largo: x.nombre, sub: 'Ciudad autónoma' };
 }
-function textos(x, k) {
-  const q = quien(x), g = x.f.g95, d = x.f.diesel, principal = g || d;
+// consejos generales (el 1.º y el 5.º truco son siempre los de GasolCitys)
+const TRUCOS = [
+  ['Neumáticos a su presión', 'Con poca presión el coche gasta más', 'lleva los neumáticos a la presión correcta'],
+  ['Conduce suave, en marcha larga', 'La conducción eficiente ahorra hasta un 15 % (IDAE)', 'conduce suave y en marchas largas'],
+  ['Quita la baca y el peso extra', 'Más peso y más resistencia, más consumo', 'quita la baca y el peso que no uses'],
+  ['Anticípate al tráfico', 'Acelerones y frenazos son gasolina tirada', 'anticípate al tráfico y evita acelerones'],
+  ['Aire acondicionado, con cabeza', 'Ponerlo al máximo dispara el consumo', 'usa el aire acondicionado con moderación']
+];
+const trucosDe = k => [TRUCOS[k % TRUCOS.length], TRUCOS[(k + 2) % TRUCOS.length]];
+const donde = (f, nombre) => `${f.est.marca} (${f.est.dir}${f.est.mun && f.est.mun !== nombre ? ', ' + f.est.mun : ''})`;
+const corta = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
+
+function textos(x, p) {
+  const k = p.k;
+  const q = quien(x), c = q.corto, g = x.f.g95, d = x.f.diesel, pr = g || d;
   const tipoP = g ? 'gasolina 95' : 'diésel';
-  const titulos = [
-    `Gasolina más barata hoy en ${q.largo}: ${eur(principal.min)} €/l`,
-    `Dónde repostar más barato en ${q.largo} hoy (${datos.fecha})`,
-    `Precio de la gasolina hoy en ${q.largo}, ${datos.fecha}`,
-    `Gasolineras más baratas de ${q.largo} · ${datos.fecha}`
-  ];
+  const dif = pr.avg - pr.min, ahorro50 = dif * 50, alAnio = ahorro50 * 24, horquilla = pr.max - pr.min;
+  const fechaTxt = `Precios oficiales del ${datos.fecha}.`;
+  let titulos, desc, alt;
+  if (p.formato === 'deposito') {
+    titulos = [`Cuánto cuesta llenar el depósito en ${c} (y cómo pagar menos)`, `Llenar el depósito en ${c}: cuánto cuesta y dónde sale más barato`];
+    desc = `¿Cuánto cuesta llenar el depósito en ${q.largo}? 50 litros de ${tipoP} salen por ${eur2(pr.min * 50)} € en la gasolinera más barata, ${donde(pr, x.nombre)}, y por ${eur2(pr.avg * 50)} € a precio medio.` +
+      (g && d ? ` Con diésel: ${eur2(d.min * 50)} € frente a ${eur2(d.avg * 50)} €.` : '') +
+      (alAnio >= 10 ? ` Si llenas dos veces al mes, ahorras unos ${Math.round(alAnio)} € al año solo eligiendo dónde repostar.` : '') +
+      ` Guárdalo para tu próximo viaje y compara las ${x.n} gasolineras de ${c} en GasolCitys. ${fechaTxt}`;
+    alt = `Infografía: cuánto cuesta llenar el depósito de ${tipoP} en ${q.largo} con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.`;
+  } else if (p.formato === 'trucos') {
+    const [t3, t4] = trucosDe(k);
+    titulos = [`5 trucos para ahorrar gasolina en ${c}`, `Cómo ahorrar gasolina en ${c}: 5 trucos que funcionan`];
+    desc = `Trucos para ahorrar gasolina en ${q.largo}: 1) reposta en ${donde(pr, x.nombre)}, a ${eur(pr.min)} €/l, ${eur2(dif)} € menos por litro que la media; 2) compara antes de salir: entre gasolineras de ${c} hay hasta ${eur2(horquilla)} €/l de diferencia; 3) ${t3[2]}; 4) ${t4[2]}; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. ${fechaTxt}`;
+    alt = `Infografía con 5 trucos para ahorrar gasolina en ${q.largo}: dónde repostar más barato, comparar precios, ${t3[0].toLowerCase()}, ${t4[0].toLowerCase()} y el semáforo de GasolCitys.`;
+  } else {
+    titulos = [`Dónde repostar más barato en ${c}: gasolineras baratas`, `Cómo pagar menos gasolina en ${c}`, `Gasolineras baratas en ${c}: dónde echar gasolina más barata`];
+    const partes = [];
+    if (g) partes.push(`la gasolina 95 más barata está a ${eur(g.min)} €/l en ${donde(g, x.nombre)}, frente a una media de ${eur(g.avg)} €/l`);
+    if (d) partes.push(`el diésel más barato, a ${eur(d.min)} €/l (media ${eur(d.avg)} €/l)`);
+    desc = `Gasolineras baratas en ${q.largo}: ${partes.join('; ')}.` +
+      (ahorro50 >= 1 ? ` Llenar 50 litros en la más barata ahorra ${eur2(ahorro50)} € frente a la media.` : '') +
+      ` Consejo: compara antes de salir, porque entre gasolineras de ${c} hay hasta ${eur2(horquilla)} €/l de diferencia. Mira las ${x.n} gasolineras en GasolCitys. ${fechaTxt}`;
+    alt = `Infografía: dónde repostar más barato en ${q.largo}, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.`;
+  }
   let titulo = titulos[k % titulos.length];
-  if (titulo.length > 100) titulo = `Gasolina más barata hoy en ${q.corto}`;
-  const partes = [];
-  if (g) partes.push(`la gasolina 95 más barata de ${q.largo} está a ${eur(g.min)} €/l en ${g.est.marca} (${g.est.dir}${g.est.mun && g.est.mun !== x.nombre ? ', ' + g.est.mun : ''}), frente a una media de ${eur(g.avg)} €/l`);
-  if (d) partes.push(`el diésel más barato, a ${eur(d.min)} €/l (media ${eur(d.avg)} €/l)`);
-  const ahorro = (principal.avg - principal.min) * 50;
-  let desc = `${datos.diaSemana[0].toUpperCase() + datos.diaSemana.slice(1)} ${datos.fecha}: ${partes.join('; ')}. ` +
-    (ahorro >= 1 ? `Llenar un depósito de 50 litros de ${tipoP} en la más barata ahorra ${eur2(ahorro)} € frente a la media. ` : '') +
-    `Mira las ${x.n} gasolineras de ${q.largo} con sus precios oficiales de hoy y descarga GasolCitys, la app con el semáforo de precios.`;
-  if (desc.length > 490) desc = desc.slice(0, 487).replace(/\s+\S*$/, '') + '…';
-  return { titulo, desc };
+  if (titulo.length > 100) titulo = titulos.reduce((a, b) => a.length <= b.length ? a : b);
+  if (titulo.length > 100) titulo = `Gasolineras baratas en ${c}`;
+  return { titulo, desc: corta(desc, 495), alt: corta(alt, 495) };
 }
 
 /* ---------- imagen ---------- */
@@ -133,7 +176,7 @@ function ancho(s, peso = 800) {
     if (' .,:;·\'’|!'.includes(c)) w += 0.3;
     else if ('iljtfrI()-/'.includes(c)) w += 0.38;
     else if ('mwMW'.includes(c)) w += 0.92;
-    else if (/[A-ZÁÉÍÓÚÑ]/.test(c)) w += 0.72;
+    else if (/[A-ZÁÉÍÓÚÑ¿]/.test(c)) w += 0.72;
     else if (/\d/.test(c)) w += 0.64;
     else w += 0.6;
   }
@@ -145,8 +188,8 @@ function recorta(s, px, max, peso) {
   return s.trimEnd().replace(/[,·-]$/, '') + '…';
 }
 // nombre del sitio: lo más grande que quepa, en una o dos líneas
-function rotulo(nombre, max = 860) {
-  for (let px = 150; px >= 96; px -= 6) if (ancho(nombre) * px <= max) return { px, lineas: [nombre] };
+function rotulo(nombre, max = 860, tope = 150) {
+  for (let px = tope; px >= 96; px -= 6) if (ancho(nombre) * px <= max) return { px, lineas: [nombre] };
   const pal = nombre.split(/(?<=[\s-])/);
   let mejor = null;
   for (let i = 1; i < pal.length; i++) {
@@ -155,20 +198,21 @@ function rotulo(nombre, max = 860) {
     if (!mejor || w < mejor.w) mejor = { w, lineas: [a, b] };
   }
   if (!mejor) mejor = { w: ancho(nombre), lineas: [nombre] };
-  const px = Math.max(60, Math.min(124, Math.floor(max / mejor.w)));
+  const px = Math.max(60, Math.min(Math.min(124, tope), Math.floor(max / mejor.w)));
   return { px, lineas: mejor.lineas.map(l => recorta(l, px, max, 800)) };
 }
-const LOGO = (x, y, h) => {
+const LOGO = (x, y, h, color) => {
   const s = h / 440;
-  return `<g transform="translate(${x} ${y}) scale(${s}) translate(-340 -180)"><path d="M640 382 L512 205 L393 360 A146 146 0 1 0 657 462" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path fill="#22B866" d="M518 437 H560 V483 H518 A23 23 0 0 1 518 437 Z"/><rect fill="#FFC531" x="567" y="437" width="41" height="46"/><path fill="#FF515B" d="M615 437 H657 A23 23 0 0 1 657 483 H615 Z"/></g>`;
+  return `<g transform="translate(${x} ${y}) scale(${s}) translate(-340 -180)"><path d="M640 382 L512 205 L393 360 A146 146 0 1 0 657 462" fill="none" stroke="${color}" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path fill="#22B866" d="M518 437 H560 V483 H518 A23 23 0 0 1 518 437 Z"/><rect fill="#FFC531" x="567" y="437" width="41" height="46"/><path fill="#FF515B" d="M615 437 H657 A23 23 0 0 1 657 483 H615 Z"/></g>`;
 };
-function tarjeta(y, etiqueta, color, f, nombreSitio) {
+const caja = (x, y, w, h, t, rx = 36) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FFFFFF"${t.borde ? ` stroke="${t.borde}" stroke-width="3"` : ''}/>`;
+function tarjeta(y, etiqueta, color, f, nombreSitio, t) {
   const est = recorta(`${f.est.marca} · ${f.est.dir}${f.est.mun && f.est.mun !== nombreSitio ? ', ' + f.est.mun : ''}`, 30, 750, 500);
   const dif = f.avg - f.min;
   const pill = dif >= 0.005 ? `${eur2(dif)} € menos que la media` : 'Al precio de la media';
   const pw = Math.round(ancho(pill, 700) * 26 + 44);
   return `<g>
-  <rect x="70" y="${y}" width="860" height="300" rx="36" fill="#FFFFFF"/>
+  ${caja(70, y, 860, 300, t)}
   <circle cx="120" cy="${y + 60}" r="13" fill="${color}"/>
   <text x="146" y="${y + 72}" font-size="34" font-weight="700" fill="#5B6B88" letter-spacing="2">${esc(etiqueta)}</text>
   <rect x="${930 - 40 - pw}" y="${y + 32}" width="${pw}" height="54" rx="27" fill="#E3F7EC"/>
@@ -177,38 +221,94 @@ function tarjeta(y, etiqueta, color, f, nombreSitio) {
   <text x="106" y="${y + 258}" font-size="30" font-weight="500" fill="#5B6B88">${esc(est)}</text>
 </g>`;
 }
-function svg(x) {
-  const q = quien(x), r = rotulo(q.corto);
-  const fecha = `${DIAS_CORTOS[datos.diaSemana] || datos.diaSemana} ${datos.fecha}`;
-  const fw = Math.round(ancho(fecha, 700) * 32 + 56);
-  let y = 300;
-  const lineas = r.lineas.map((l, i) => `<text x="70" y="${y + 40 + r.px * 0.82 + i * r.px * 1.02}" font-size="${r.px}" font-weight="800" fill="#FFFFFF">${esc(l)}</text>`).join('');
+// cabecera común: logo, sello del formato, antetítulo (1-2 líneas) y nombre del sitio; devuelve el SVG y dónde acaba
+function cabecera(t, sello, antetitulo, nombre, tope) {
+  const sw = Math.round(ancho(sello, 700) * 30 + 56);
+  let s = `${LOGO(70, 66, 86, t.logo)}
+<text x="150" y="124" font-size="46" font-weight="800" fill="${t.tinta}">GasolCitys</text>
+<rect x="${930 - sw}" y="78" width="${sw}" height="60" rx="30" fill="${t.acento}"/>
+<text x="${930 - sw / 2}" y="119" font-size="30" font-weight="700" fill="${t.acento === '#FFC531' ? '#0B2350' : '#FFFFFF'}" text-anchor="middle">${esc(sello)}</text>`;
+  let y = 290 - (antetitulo.length - 1) * 62;
+  for (const l of antetitulo) { s += `\n<text x="70" y="${y}" font-size="54" font-weight="700" fill="${t.suave}">${esc(l)}</text>`; y += 62; }
+  y -= 52;
+  const r = rotulo(nombre, 860, tope);
+  s += r.lineas.map((l, i) => `\n<text x="70" y="${y + 40 + r.px * 0.82 + i * r.px * 1.02}" font-size="${r.px}" font-weight="800" fill="${t.tinta}">${esc(l)}</text>`).join('');
   y += 40 + r.px * 0.82 + (r.lineas.length - 1) * r.px * 1.02;
-  const sub = `${q.sub} · ${x.n} gasolineras`;
-  const yc = Math.max(y + 110, 600);
-  const cards = [];
-  if (x.f.g95) cards.push(['GASOLINA 95', '#22B866', x.f.g95]);
-  if (x.f.diesel) cards.push(['DIÉSEL', '#FFC531', x.f.diesel]);
-  const principal = x.f.g95 || x.f.diesel;
-  const ahorro = (principal.avg - principal.min) * 50;
-  const yFin = yc + cards.length * 330;
+  return { s, y };
+}
+function svg(x, p) {
+  const t = p.tema, q = quien(x);
+  const g = x.f.g95, d = x.f.diesel, pr = g || d;
+  const dif = pr.avg - pr.min, ahorro50 = dif * 50;
+  let cuerpo = '';
+  if (p.formato === 'deposito') {
+    const h = cabecera(t, 'Calcula tu depósito', ['¿Cuánto cuesta llenar', 'el depósito en'], `${q.corto}?`, 132);
+    cuerpo += h.s;
+    let y = Math.max(h.y + 70, 570);
+    const filas = [40, 50, 60];
+    const alto = 96 + filas.length * 112;
+    cuerpo += `\n${caja(70, y, 860, alto, t)}
+<circle cx="120" cy="${y + 56}" r="13" fill="${g ? '#22B866' : '#FFC531'}"/>
+<text x="146" y="${y + 68}" font-size="32" font-weight="700" fill="#5B6B88" letter-spacing="2">${g ? 'GASOLINA 95' : 'DIÉSEL'}</text>
+<text x="890" y="${y + 66}" font-size="26" font-weight="700" fill="#5B6B88" text-anchor="end">${esc(recorta('En ' + pr.est.marca, 26, 380, 700))}</text>`;
+    filas.forEach((l, i) => {
+      const yf = y + 96 + i * 112;
+      const ah = dif * l;
+      cuerpo += `\n<line x1="100" y1="${yf}" x2="900" y2="${yf}" stroke="#E6ECF5" stroke-width="2"/>
+<text x="104" y="${yf + 70}" font-size="40" font-weight="700" fill="#0B2350">${l} litros</text>
+<text x="350" y="${yf + 62}" font-size="62" font-weight="800" fill="#0B2350">${eur2(pr.min * l)} €</text>
+<text x="352" y="${yf + 96}" font-size="24" font-weight="500" fill="#8796B0">media: ${eur2(pr.avg * l)} €</text>
+${ah >= 0.5 ? `<rect x="${890 - Math.round(ancho('−' + eur2(ah) + ' €', 700) * 30 + 36)}" y="${yf + 28}" width="${Math.round(ancho('−' + eur2(ah) + ' €', 700) * 30 + 36)}" height="52" rx="26" fill="#E3F7EC"/><text x="${890 - Math.round(ancho('−' + eur2(ah) + ' €', 700) * 30 + 36) / 2}" y="${yf + 64}" font-size="30" font-weight="700" fill="#14824A" text-anchor="middle">−${eur2(ah)} €</text>` : ''}`;
+    });
+    y += alto + 70;
+    if (ahorro50 * 24 >= 10 && y + 110 < 1320) {
+      cuerpo += `\n<text x="70" y="${y}" font-size="36" font-weight="500" fill="${t.sub}">Si llenas 50 l dos veces al mes, ahorras</text>
+<text x="70" y="${y + 84}" font-size="80" font-weight="800" fill="${t.acento}">${Math.round(ahorro50 * 24)} € al año</text>`;
+    } else if (d && g && y + 40 < 1320) {
+      cuerpo += `\n<text x="70" y="${y}" font-size="36" font-weight="700" fill="${t.tinta}">Diésel, 50 l: <tspan fill="${t.acento}">${eur2(d.min * 50)} €</tspan> en la más barata</text>`;
+    }
+  } else if (p.formato === 'trucos') {
+    const h = cabecera(t, 'Guía de ahorro', ['5 trucos para ahorrar', 'gasolina en'], q.corto, 132);
+    cuerpo += h.s;
+    const y0 = Math.max(h.y + 60, 590);
+    const paso = Math.min(140, Math.floor((1312 - y0) / 5)), alto = paso - 16;
+    const [t3, t4] = trucosDe(p.k);
+    const lista = [
+      [`Reposta en ${pr.est.marca}`, `${eur(pr.min)} €/l: ${eur2(dif)} € menos por litro que la media`],
+      ['Compara antes de salir', `Hasta ${eur2(pr.max - pr.min)} €/l de diferencia en ${q.corto}`],
+      [t3[0], t3[1]], [t4[0], t4[1]],
+      ['Mira el semáforo de GasolCitys', 'Te dice si hoy es buen día para repostar']
+    ];
+    lista.forEach(([ti, su], i) => {
+      const y = y0 + i * paso;
+      cuerpo += `\n${caja(70, y, 860, alto, t, 30)}
+<circle cx="132" cy="${y + alto / 2}" r="34" fill="${i === 0 ? '#22B866' : '#1F4F9C'}"/>
+<text x="132" y="${y + alto / 2 + 15}" font-size="40" font-weight="800" fill="#FFFFFF" text-anchor="middle">${i + 1}</text>
+<text x="196" y="${y + alto * 0.45}" font-size="38" font-weight="700" fill="#0B2350">${esc(recorta(ti, 38, 700, 700))}</text>
+<text x="197" y="${y + alto * 0.45 + 42}" font-size="27" font-weight="500" fill="#5B6B88">${esc(recorta(su, 27, 700, 500))}</text>`;
+    });
+  } else {
+    const ante = [['Dónde repostar más barato en'], ['Cómo pagar menos gasolina en'], ['Gasolineras baratas en']][hash(x.url + datos.dia) % 3];
+    const h = cabecera(t, 'Ahorra en cada depósito', ante, q.corto, 150);
+    cuerpo += h.s;
+    cuerpo += `\n<text x="72" y="${h.y + 72}" font-size="36" font-weight="500" fill="${t.sub}">${esc(recorta(`${q.sub} · ${x.n} gasolineras`, 36, 860, 500))}</text>`;
+    const yc = Math.max(h.y + 110, 600);
+    const cards = [];
+    if (g) cards.push(['GASOLINA 95', '#22B866', g]);
+    if (d) cards.push(['DIÉSEL', '#FFC531', d]);
+    cuerpo += '\n' + cards.map((c, i) => tarjeta(yc + i * 330, c[0], c[1], c[2], x.nombre, t)).join('\n');
+    const yFin = yc + cards.length * 330;
+    if (ahorro50 >= 1 && yFin < 1290) cuerpo += `\n<text x="70" y="${yFin + 40}" font-size="38" font-weight="700" fill="${t.tinta}">Llenar 50 l aquí: <tspan fill="${t.acento}">${eur2(ahorro50)} € menos</tspan> que la media</text>`;
+  }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500" font-family="Poppins">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#2F6FD6"/><stop offset="0.55" stop-color="#1F4F9C"/><stop offset="1" stop-color="#1A4589"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="${t.bg[0]}"/><stop offset="0.55" stop-color="${t.bg[1]}"/><stop offset="1" stop-color="${t.bg[2]}"/></linearGradient></defs>
 <rect width="1000" height="1500" fill="url(#bg)"/>
-<circle cx="930" cy="140" r="260" fill="#FFFFFF" opacity="0.05"/>
-${LOGO(70, 66, 86)}
-<text x="150" y="124" font-size="46" font-weight="800" fill="#FFFFFF">GasolCitys</text>
-<rect x="${930 - fw}" y="76" width="${fw}" height="64" rx="32" fill="#FFC531"/>
-<text x="${930 - fw / 2}" y="119" font-size="32" font-weight="700" fill="#0B2350" text-anchor="middle">${esc(fecha)}</text>
-<text x="70" y="290" font-size="56" font-weight="700" fill="#CFE0FA">Gasolina más barata hoy en</text>
-${lineas}
-<text x="72" y="${y + 62}" font-size="36" font-weight="500" fill="#C9D8F2">${esc(recorta(sub, 36, 860, 500))}</text>
-${cards.map((c, i) => tarjeta(yc + i * 330, c[0], c[1], c[2], x.nombre)).join('\n')}
-${ahorro >= 1 && yFin < 1290 ? `<text x="70" y="${yFin + 40}" font-size="38" font-weight="700" fill="#FFFFFF">Llenar 50 l aquí: <tspan fill="#FFC531">${eur2(ahorro)} € menos</tspan> que la media</text>` : ''}
-<rect x="0" y="1330" width="1000" height="170" fill="#0B2350"/>
-<text x="70" y="1398" font-size="34" font-weight="500" fill="#C9D8F2">Todas las gasolineras, con el precio de hoy</text>
+<circle cx="930" cy="140" r="260" fill="#FFFFFF" opacity="${t.id === 'crema' ? 0.35 : 0.05}"/>
+${cuerpo}
+<rect x="0" y="1330" width="1000" height="170" fill="${t.pie}"/>
+<text x="70" y="1398" font-size="34" font-weight="500" fill="#C9D8F2">${esc(ancho(`Todas las gasolineras de ${q.corto}, al día`, 500) * 34 <= 860 ? `Todas las gasolineras de ${q.corto}, al día` : `Todas sus gasolineras, con el precio al día`)}</text>
 <text x="70" y="1462" font-size="58" font-weight="800" fill="#FFC531">gasolcitys.com</text>
-<text x="930" y="1460" font-size="24" font-weight="500" fill="#8FA6CC" text-anchor="end">Precios oficiales del Ministerio</text>
+<text x="930" y="1458" font-size="22" font-weight="500" fill="#8FA6CC" text-anchor="end">${esc(recorta(`Precios del ${datos.fecha}`, 22, 350, 500))}</text>
 </svg>`;
 }
 
@@ -225,8 +325,9 @@ const nuevos = [];
 const semilla = diasEntre('2026-01-01', datos.dia);
 hoyToca.forEach((x, i) => {
   const id = idDe(x.url);
-  const png = pinta(svg(x));
-  nuevos.push({ x, id, png, ...textos(x, semilla + i) });
+  const p = diseno(x, semilla + i);
+  const png = pinta(svg(x, p));
+  nuevos.push({ x, id, png, formato: p.formato, tema: p.tema.id, ...textos(x, p) });
 });
 for (const n of nuevos) await writeFile(path.join(carpeta, n.id + '.png'), n.png);
 
@@ -237,7 +338,7 @@ const yaEstan = new Set(previos.map(it => it.guid));
 const items = [
   ...previos,
   ...nuevos.filter(n => !yaEstan.has(`pin-${datos.dia}-${n.id}`)).map(n => ({
-    guid: `pin-${datos.dia}-${n.id}`, dia: datos.dia, fecha: ahoraISO, ccaa: n.x.ccaa, titulo: n.titulo, desc: n.desc,
+    guid: `pin-${datos.dia}-${n.id}`, dia: datos.dia, fecha: ahoraISO, ccaa: n.x.ccaa, formato: n.formato, tema: n.tema, titulo: n.titulo, desc: n.desc, alt: n.alt,
     // la fecha hace único el enlace de cada día: Pinterest no publica una entrada del RSS con un enlace que ya publicó
     // (la página es la misma y su etiqueta canonical apunta a la URL limpia, así que no afecta al SEO)
     link: `${SITE}${n.x.url}?utm_source=pinterest&utm_medium=pin&utm_campaign=${n.id}&utm_content=${datos.dia}`,
@@ -246,12 +347,12 @@ const items = [
 ];
 
 /* ---------- pines de hoy (los publica en Pinterest un escenario de Make con la integración oficial) ---------- */
-// Make («Pinterest GasolCitys: pines del día», 10:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
+// Make («Pinterest GasolCitys: pines del día», 20:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
 // publicar a partir del 27-nov-2026 (descarta entradas sin avisar), así que los feeds se quedan congelados.
 await mkdir(DIR_FEEDS, { recursive: true });
 await writeFile(new URL('hoy.json', DIR_FEEDS), JSON.stringify({
   dia: datos.dia,
-  pines: items.filter(it => it.dia === datos.dia).map(it => ({ tablero: TABLERO[it.ccaa] || '', tablero_id: TABLERO_ID[TABLERO[it.ccaa]] || '', comunidad: CCAA[it.ccaa][0], titulo: it.titulo.slice(0, 100), descripcion: it.desc.slice(0, 500), enlace: it.link, imagen: it.img }))
+  pines: items.filter(it => it.dia === datos.dia).map(it => ({ tablero: TABLERO[it.ccaa] || '', tablero_id: TABLERO_ID[TABLERO[it.ccaa]] || '', comunidad: CCAA[it.ccaa][0], titulo: it.titulo.slice(0, 100), descripcion: it.desc.slice(0, 500), alt: (it.alt || it.titulo).slice(0, 500), enlace: it.link, imagen: it.img }))
 }, null, 1));
 
 /* ---------- feeds por comunidad (congelados: solo las entradas que ya publicó Pinterest) ---------- */
