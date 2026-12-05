@@ -347,7 +347,7 @@ const items = [
 ];
 
 /* ---------- pines de hoy (los publica en Pinterest un escenario de Make con la integración oficial) ---------- */
-// Make («Pinterest GasolCitys: pines del día», 20:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
+// Make («Pinterest GasolCitys: pines del día», 14:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
 // publicar a partir del 27-nov-2026 (descarta entradas sin avisar), así que los feeds se quedan congelados.
 await mkdir(DIR_FEEDS, { recursive: true });
 await writeFile(new URL('hoy.json', DIR_FEEDS), JSON.stringify({
