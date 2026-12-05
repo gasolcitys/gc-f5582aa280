@@ -20,13 +20,16 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      # Se descarga una sola vez y lo usan los dos scripts (si falla, cada script lo intenta por su cuenta)
+      # Se descarga una sola vez y lo usan los dos scripts (si falla, cada script lo intenta por su cuenta).
+      # El Ministerio movió el servicio a energia.serviciosmin.gob.es (el dominio antiguo da 503 desde el 2-dic-2026);
+      # se deja el antiguo como reserva por si vuelve.
       - name: Descargar precios oficiales
         run: |
-          curl -sSf --retry 4 --retry-delay 10 --max-time 240 -H 'Accept: application/json' \
-            -o "$RUNNER_TEMP/oficial.json" \
-            'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/' \
-            || rm -f "$RUNNER_TEMP/oficial.json"
+          for API in 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/' \
+                     'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/'; do
+            curl -sSf --retry 3 --retry-delay 10 --max-time 240 -H 'Accept: application/json' -o "$RUNNER_TEMP/oficial.json" "$API" && break
+            rm -f "$RUNNER_TEMP/oficial.json"
+          done
       - name: Calcular estadísticas
         run: node scripts/build-stats.mjs $( [ -s "$RUNNER_TEMP/oficial.json" ] && echo "$RUNNER_TEMP/oficial.json" )
       # Páginas «Precio de la gasolina hoy en…» + sitemap + aviso a Bing/DuckDuckGo/Yandex (IndexNow).

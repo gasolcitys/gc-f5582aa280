@@ -11,7 +11,7 @@
 // El token del bot va en la variable de entorno TELEGRAM_BOT_TOKEN. Los canales, en data/telegram-canales.json.
 import { readFile } from 'node:fs/promises';
 
-const API = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+const API = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/';
 const CANALES = new URL('../data/telegram-canales.json', import.meta.url);
 const WEB = 'https://gasolcitys.com';
 const MADRID = 'Europe/Madrid';

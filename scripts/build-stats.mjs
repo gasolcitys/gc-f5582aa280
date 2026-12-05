@@ -3,7 +3,7 @@
 // Uso: node scripts/build-stats.mjs [ruta-json-local-opcional]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
-const API = 'https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/';
+const API = 'https://energia.serviciosmin.gob.es/ServiciosRestCarburantes/PreciosCarburantes/EstacionesTerrestres/';
 const OUT = new URL('../data/stats.json', import.meta.url);
 
 const FUELS = [
