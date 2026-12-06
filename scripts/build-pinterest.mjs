@@ -102,7 +102,13 @@ const hoyToca = [...turno(provs, ip0, ritmo.prov), ...turno(munis, im0, ritmo.mu
 //   deposito → cuánto cuesta llenar el depósito (40/50/60 l) y cuánto ahorras al año
 //   trucos   → 5 trucos para gastar menos, el primero con la gasolinera más barata del sitio
 // y lleva uno de tres colores, para que el perfil no sea una fila de pines clónicos. La fecha va en pequeño.
-const FORMATOS = ['ahorro', 'deposito', 'trucos'];
+// Desde dic-2026, tres piezas más visuales (con gráfico) para que el perfil sea más variado y aporte más información:
+//   ranking     → top 5 de gasolineras más baratas, con lo que ahorras en cada una
+//   tendencia   → cómo ha ido el precio los últimos 30 días (gráfico de líneas gasolina/diésel)
+//   comparativa → puesto de la provincia en España (semáforo de 52) y cuánto cuesta el depósito aquí y allí
+const FORMATOS = ['ahorro', 'deposito', 'trucos', 'ranking', 'tendencia', 'comparativa'];
+const puede = (x, f) => f === 'ranking' ? (x.f.g95 || x.f.diesel).top?.length >= 3
+  : f === 'tendencia' ? (x.hist || []).length >= 10 : f === 'comparativa' ? !!(x.pos && datos.es) : true;
 const TEMAS = [
   { id: 'azul', bg: ['#2F6FD6', '#1F4F9C', '#1A4589'], tinta: '#FFFFFF', suave: '#CFE0FA', sub: '#C9D8F2', acento: '#FFC531', pie: '#0B2350', logo: '#FFFFFF', borde: null },
   { id: 'verde', bg: ['#169A78', '#0F6E58', '#0B5546'], tinta: '#FFFFFF', suave: '#D3F2E7', sub: '#BFE6D8', acento: '#FFC531', pie: '#06352C', logo: '#FFFFFF', borde: null },
@@ -111,7 +117,8 @@ const TEMAS = [
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 function diseno(x, k) {
   const h = hash(x.url);
-  return { k, formato: FORMATOS[(h + k) % FORMATOS.length], tema: TEMAS[(hash(x.url + '·tema') + k) % TEMAS.length] };
+  const lista = FORMATOS.filter(f => puede(x, f));
+  return { k, formato: lista[(h + k) % lista.length], tema: TEMAS[(hash(x.url + '·tema') + k) % TEMAS.length] };
 }
 
 /* ---------- textos del pin ---------- */
@@ -133,6 +140,18 @@ const trucosDe = k => [TRUCOS[k % TRUCOS.length], TRUCOS[(k + 2) % TRUCOS.length
 const donde = (f, nombre) => `${f.est.marca} (${f.est.dir}${f.est.mun && f.est.mun !== nombre ? ', ' + f.est.mun : ''})`;
 const corta = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 
+// datos de los formatos con gráfico
+const MES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const MES_L = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const fechaCorta = d => `${+d.slice(8, 10)} de ${MES_L[+d.slice(5, 7) - 1]}`;
+const fechaMini = d => `${+d.slice(8, 10)} ${MES_C[+d.slice(5, 7) - 1]}`;
+function ranking(x) { const fu = x.f.g95?.top?.length >= 3 ? 'g95' : 'diesel'; return { fu, F: x.f[fu] }; }
+function tendencia(x) {
+  const H = x.hist, fu = x.f.g95 ? 'g95' : 'diesel', i = fu === 'g95' ? 1 : 2;
+  const v0 = H[0][i], v1 = H.at(-1)[i];
+  return { fu, H, i, v0, v1, cambio: v1 - v0, d0: H[0][0], dias: diasEntre(H[0][0], H.at(-1)[0]) };
+}
+
 function textos(x, p) {
   const k = p.k;
   const q = quien(x), c = q.corto, g = x.f.g95, d = x.f.diesel, pr = g || d;
@@ -152,6 +171,27 @@ function textos(x, p) {
     titulos = [`5 trucos para ahorrar gasolina en ${c}`, `Cómo ahorrar gasolina en ${c}: 5 trucos que funcionan`];
     desc = `Trucos para ahorrar gasolina en ${q.largo}: 1) reposta en ${donde(pr, x.nombre)}, a ${eur(pr.min)} €/l, ${eur2(dif)} € menos por litro que la media; 2) compara antes de salir: entre gasolineras de ${c} hay hasta ${eur2(horquilla)} €/l de diferencia; 3) ${t3[2]}; 4) ${t4[2]}; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. ${fechaTxt}`;
     alt = `Infografía con 5 trucos para ahorrar gasolina en ${q.largo}: dónde repostar más barato, comparar precios, ${t3[0].toLowerCase()}, ${t4[0].toLowerCase()} y el semáforo de GasolCitys.`;
+  } else if (p.formato === 'ranking') {
+    const R = ranking(x), F = R.F, tp = R.fu === 'g95' ? 'gasolina 95' : 'diésel';
+    titulos = [`Las ${F.top.length} gasolineras más baratas de ${c} hoy`, `Top ${F.top.length}: gasolineras baratas en ${c}`, `Dónde echar ${tp} más barata en ${c}: top ${F.top.length}`];
+    desc = `Top ${F.top.length} de gasolineras con la ${tp} más barata en ${q.largo}: ` + F.top.map((s, i) => `${i + 1}) ${s.marca}${s.mun && s.mun !== x.nombre ? ' en ' + s.mun : ''}, ${eur(s.p)} €/l`).join('; ') +
+      `. La media está en ${eur(F.avg)} €/l: llenar 50 litros en la primera ahorra ${eur2((F.avg - F.top[0].p) * 50)} €. Guarda el pin y compara las ${x.n} gasolineras de ${c} en GasolCitys. ${fechaTxt}`;
+    alt = `Ranking de las ${F.top.length} gasolineras con la ${tp} más barata de ${q.largo}, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.`;
+  } else if (p.formato === 'tendencia') {
+    const T = tendencia(x), cent = Math.round(Math.abs(T.cambio) * 100), tp = T.fu === 'g95' ? 'gasolina 95' : 'diésel';
+    const verbo = cent < 1 ? 'se mantiene estable' : T.cambio < 0 ? `ha bajado ${cent} céntimos por litro` : `ha subido ${cent} céntimos por litro`;
+    titulos = [`¿Sube o baja la gasolina en ${c}? Precio en los últimos ${T.dias} días`, `Precio de la gasolina en ${c}: ${cent < 1 ? 'estable' : T.cambio < 0 ? `baja ${cent} céntimos` : `sube ${cent} céntimos`} en un mes`];
+    desc = `En ${q.largo}, la ${tp} ${verbo} en los últimos ${T.dias} días: de ${eur(T.v0)} €/l de media el ${fechaCorta(T.d0)} a ${eur(T.v1)} €/l hoy.` +
+      (cent >= 1 ? ` Llenar 50 litros cuesta ${eur2(Math.abs(T.cambio) * 50)} € ${T.cambio < 0 ? 'menos' : 'más'} que hace un mes.` : '') +
+      ` Consejo: compara siempre antes de repostar; hoy la más barata de ${c} está a ${eur(x.f[T.fu].min)} €/l. Mira la evolución y las ${x.n} gasolineras en GasolCitys. ${fechaTxt}`;
+    alt = `Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en ${q.largo} durante los últimos ${T.dias} días.`;
+  } else if (p.formato === 'comparativa') {
+    const es = datos.es, F = x.f.g95 || x.f.diesel, fu = x.f.g95 ? 'g95' : 'diesel', tp = fu === 'g95' ? 'gasolina 95' : 'diésel';
+    const vsEs = F.avg - es[fu];
+    titulos = [`¿Es cara la gasolina en ${c}? Puesto ${x.pos} de ${x.de} provincias`, `${c} frente al resto de España: precio de la gasolina hoy`];
+    desc = `${q.largo[0].toUpperCase() + q.largo.slice(1)} ocupa hoy el puesto ${x.pos} de ${x.de} en precio de la ${tp} (1 es la más barata): ${eur(F.avg)} €/l de media, ${Math.abs(vsEs) < 0.0005 ? 'igual que' : `${(Math.abs(vsEs) * 100).toFixed(1).replace('.', ',')} céntimos ${vsEs < 0 ? 'menos' : 'más'} que`} la media de España (${eur(es[fu])} €/l).` +
+      ` Llenar 50 litros cuesta ${eur2(F.min * 50)} € en la más barata de ${c} y ${eur2(F.max * 50)} € en la más cara: ${eur2((F.max - F.min) * 50)} € de diferencia por depósito. Compara las ${x.n} gasolineras en GasolCitys. ${fechaTxt}`;
+    alt = `Infografía: puesto de ${q.largo} entre las ${x.de} provincias de España por precio de la ${tp}, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.`;
   } else {
     titulos = [`Dónde repostar más barato en ${c}: gasolineras baratas`, `Cómo pagar menos gasolina en ${c}`, `Gasolineras baratas en ${c}: dónde echar gasolina más barata`];
     const partes = [];
@@ -286,6 +326,95 @@ ${ah >= 0.5 ? `<rect x="${890 - Math.round(ancho('−' + eur2(ah) + ' €', 700)
 <text x="132" y="${y + alto / 2 + 15}" font-size="40" font-weight="800" fill="#FFFFFF" text-anchor="middle">${i + 1}</text>
 <text x="196" y="${y + alto * 0.45}" font-size="38" font-weight="700" fill="#0B2350">${esc(recorta(ti, 38, 700, 700))}</text>
 <text x="197" y="${y + alto * 0.45 + 42}" font-size="27" font-weight="500" fill="#5B6B88">${esc(recorta(su, 27, 700, 500))}</text>`;
+    });
+  } else if (p.formato === 'ranking') {
+    const { fu, F } = ranking(x), top = F.top;
+    const h = cabecera(t, `Top ${top.length} de hoy`, [`Las ${top.length} gasolineras`, 'más baratas de'], q.corto, 132);
+    cuerpo += h.s;
+    cuerpo += `\n<text x="72" y="${h.y + 64}" font-size="34" font-weight="500" fill="${t.sub}">${esc(recorta(`${fu === 'g95' ? 'Gasolina 95' : 'Diésel'} · media de hoy: ${eur(F.avg)} €/l`, 34, 860, 500))}</text>`;
+    const y0 = Math.max(h.y + 100, 560);
+    const paso = Math.min(146, Math.floor((1300 - y0) / top.length)), alto = paso - 14;
+    const MED = ['#F5B800', '#9AA7B8', '#C9793A'], maxAh = Math.max(0.001, F.avg - top[0].p);
+    top.forEach((s, i) => {
+      const y = y0 + i * paso, ah = (F.avg - s.p) * 50;
+      const lugar = s.dir + (s.mun && s.mun !== x.nombre ? ', ' + s.mun : '');
+      const bw = Math.max(14, Math.round(Math.min(1, Math.max(0, F.avg - s.p) / maxAh) * 400));
+      cuerpo += `\n${caja(70, y, 860, alto, t, 30)}
+<circle cx="130" cy="${y + alto / 2}" r="36" fill="${MED[i] || '#1F4F9C'}"/>
+<text x="130" y="${y + alto / 2 + 15}" font-size="40" font-weight="800" fill="#FFFFFF" text-anchor="middle">${i + 1}</text>
+<text x="190" y="${y + Math.round(alto * 0.36)}" font-size="36" font-weight="700" fill="#0B2350">${esc(recorta(s.marca, 36, 420, 700))}</text>
+<text x="191" y="${y + Math.round(alto * 0.36) + 34}" font-size="25" font-weight="500" fill="#5B6B88">${esc(recorta(lugar, 25, 420, 500))}</text>
+<rect x="191" y="${y + alto - 28}" width="400" height="10" rx="5" fill="#EEF2F8"/>
+<rect x="191" y="${y + alto - 28}" width="${bw}" height="10" rx="5" fill="#22B866"/>
+<text x="890" y="${y + Math.round(alto * 0.5) + 4}" font-size="54" font-weight="800" fill="#0B2350" text-anchor="end">${eur(s.p)}<tspan font-size="28" font-weight="700" dx="6">€/l</tspan></text>
+${ah >= 0.5 ? `<text x="890" y="${y + Math.round(alto * 0.5) + 42}" font-size="24" font-weight="700" fill="#14824A" text-anchor="end">−${eur2(ah)} € el depósito</text>` : ''}`;
+    });
+    const yN = y0 + top.length * paso + 20;
+    if (yN < 1322) cuerpo += `\n<text x="72" y="${yN}" font-size="23" font-weight="500" fill="${t.sub}">Ahorro al llenar 50 litros frente al precio medio de ${esc(recorta(q.corto, 23, 300, 500))}</text>`;
+  } else if (p.formato === 'tendencia') {
+    const T = tendencia(x), cent = Math.round(Math.abs(T.cambio) * 100), baja = T.cambio < 0, est = cent < 1;
+    const h = cabecera(t, T.dias >= 28 && T.dias <= 31 ? 'Último mes' : `Últimos ${T.dias} días`, ['¿Sube o baja la', 'gasolina en'], `${q.corto}?`, 132);
+    cuerpo += h.s;
+    const y = Math.max(h.y + 56, 540), alto = 1300 - y;
+    const col = est ? '#1F4F9C' : baja ? '#14824A' : '#D0161F', fondo = est ? '#E6EEFB' : baja ? '#E3F7EC' : '#FDE6E6';
+    const flecha = est ? `<path d="M118 ${y + 92} H162 M150 ${y + 80} L162 ${y + 92} L150 ${y + 104}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M140 ${y + (baja ? 68 : 116)} V${y + (baja ? 116 : 68)} M122 ${y + (baja ? 98 : 86)} L140 ${y + (baja ? 116 : 68)} L158 ${y + (baja ? 98 : 86)}" stroke="${col}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    cuerpo += `\n${caja(70, y, 860, alto, t)}
+<circle cx="140" cy="${y + 92}" r="46" fill="${fondo}"/>${flecha}
+<text x="210" y="${y + 116}" font-size="72" font-weight="800" fill="${col}">${est ? 'Precio estable' : `${baja ? '−' : '+'}${cent} céntimos`}</text>
+<text x="212" y="${y + 160}" font-size="27" font-weight="500" fill="#5B6B88">${esc(`por litro de ${T.fu === 'g95' ? 'gasolina 95' : 'diésel'} desde el ${fechaCorta(T.d0)}`)}</text>
+${est ? '' : `<text x="212" y="${y + 200}" font-size="28" font-weight="700" fill="#0B2350">Llenar 50 l: <tspan fill="${col}">${eur2(Math.abs(T.cambio) * 50)} € ${baja ? 'menos' : 'más'}</tspan> que hace un mes</text>`}`;
+    // gráfico
+    const cx0 = 120, cx1 = 860, cy0 = y + 260, cy1 = y + alto - 110;
+    const series = [[1, '#1F4F9C', 'Gasolina 95'], [2, '#F08C00', 'Diésel']].filter(([i]) => T.H.some(r => r[i]));
+    const vals = T.H.flatMap(r => series.map(([i]) => r[i])).filter(Boolean);
+    let lo = Math.min(...vals), hi = Math.max(...vals); const m = Math.max(0.01, (hi - lo) * 0.12); lo -= m; hi += m;
+    const X = d => cx0 + diasEntre(T.d0, d) / Math.max(1, T.dias) * (cx1 - cx0), Y = v => cy1 - (v - lo) / (hi - lo) * (cy1 - cy0);
+    for (let k = 0; k <= 3; k++) {
+      const v = lo + (hi - lo) * k / 3, yy = Y(v).toFixed(1);
+      cuerpo += `\n<line x1="${cx0}" y1="${yy}" x2="${cx1}" y2="${yy}" stroke="#E6ECF5" stroke-width="2"/><text x="${cx0}" y="${(Y(v) - 8).toFixed(1)}" font-size="20" font-weight="500" fill="#8796B0">${eur2(v)} €</text>`;
+    }
+    series.forEach(([i, c], n) => {
+      const pts = T.H.filter(r => r[i]).map(r => [X(r[0]), Y(r[i])]);
+      const d = pts.map((q2, j) => `${j ? 'L' : 'M'}${q2[0].toFixed(1)} ${q2[1].toFixed(1)}`).join(' ');
+      if (n === 0) cuerpo += `\n<path d="${d} L${pts.at(-1)[0].toFixed(1)} ${cy1} L${pts[0][0].toFixed(1)} ${cy1} Z" fill="${c}" opacity="0.10"/>`;
+      const [ux, uy] = pts.at(-1), ult = T.H.filter(r => r[i]).at(-1)[i];
+      cuerpo += `\n<path d="${d}" fill="none" stroke="${c}" stroke-width="${n ? 6 : 8}" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="${ux.toFixed(1)}" cy="${uy.toFixed(1)}" r="11" fill="#FFFFFF" stroke="${c}" stroke-width="6"/>
+<text x="${(ux - 4).toFixed(1)}" y="${(uy + (n ? 44 : -22)).toFixed(1)}" font-size="28" font-weight="800" fill="${c}" text-anchor="end">${eur(ult)}</text>`;
+    });
+    cuerpo += `\n<text x="${cx0}" y="${cy1 + 36}" font-size="22" font-weight="500" fill="#8796B0">${fechaMini(T.d0)}</text><text x="${cx1}" y="${cy1 + 36}" font-size="22" font-weight="700" fill="#5B6B88" text-anchor="end">hoy</text>`;
+    let lx = cx0;
+    for (const [, c, nom] of series) { cuerpo += `\n<rect x="${lx}" y="${cy1 + 60}" width="34" height="10" rx="5" fill="${c}"/><text x="${lx + 46}" y="${cy1 + 72}" font-size="24" font-weight="700" fill="#0B2350">${nom}</text>`; lx += 46 + Math.round(ancho(nom, 700) * 24) + 40; }
+    cuerpo += `\n<text x="${cx1}" y="${cy1 + 72}" font-size="22" font-weight="500" fill="#8796B0" text-anchor="end">media diaria, €/l</text>`;
+  } else if (p.formato === 'comparativa') {
+    const es = datos.es, fu = x.f.g95 ? 'g95' : 'diesel', F = x.f[fu], tp = fu === 'g95' ? 'GASOLINA 95' : 'DIÉSEL';
+    const h = cabecera(t, 'Comparador', ['¿Es cara la', 'gasolina en'], `${q.corto}?`, 132);
+    cuerpo += h.s;
+    let y = Math.max(h.y + 56, 540);
+    const a1 = 270, n = x.de, x0 = 110, ww = 780, bw = ww / n, pos = x.pos - 1;
+    const semaf = i => i < n / 3 ? '#22B866' : i < 2 * n / 3 ? '#FFC531' : '#FF515B';
+    cuerpo += `\n${caja(70, y, 860, a1, t)}
+<text x="${x0}" y="${y + 62}" font-size="28" font-weight="700" fill="#5B6B88" letter-spacing="2">PUESTO EN ESPAÑA · ${tp}</text>
+<text x="${x0}" y="${y + 146}" font-size="88" font-weight="800" fill="#0B2350">${x.pos}.º<tspan font-size="38" font-weight="700" fill="#5B6B88" dx="14">de ${n} provincias</tspan></text>`;
+    for (let i = 0; i < n; i++) {
+      const xi = (x0 + i * bw).toFixed(1);
+      cuerpo += i === pos ? `<rect x="${xi}" y="${y + 166}" width="${(bw - 3).toFixed(1)}" height="62" rx="4" fill="#0B2350"/>` : `<rect x="${xi}" y="${y + 180}" width="${(bw - 3).toFixed(1)}" height="34" rx="4" fill="${semaf(i)}" opacity="0.9"/>`;
+    }
+    cuerpo += `\n<text x="${x0}" y="${y + 252}" font-size="22" font-weight="500" fill="#8796B0">más barata</text><text x="${x0 + ww}" y="${y + 252}" font-size="22" font-weight="500" fill="#8796B0" text-anchor="end">más cara</text>`;
+    y += a1 + 26;
+    const filas = [['En la gasolinera más barata', F.min * 50, '#22B866'], [recorta(`Media de ${q.corto}`, 26, 760, 700), F.avg * 50, '#1F4F9C'], ['Media de España', es[fu] * 50, '#8796B0'], ['En la gasolinera más cara', F.max * 50, '#FF515B']];
+    const fh = Math.min(84, Math.floor((1300 - y - 84 - 24) / filas.length)), a2 = 84 + filas.length * fh + 24;
+    const lo = Math.min(...filas.map(f => f[1])), hi = Math.max(...filas.map(f => f[1])), dif = `${eur2((F.max - F.min) * 50)} € de diferencia`;
+    const pw = Math.round(ancho(dif, 700) * 24 + 40);
+    cuerpo += `\n${caja(70, y, 860, a2, t)}
+<text x="${x0}" y="${y + 62}" font-size="28" font-weight="700" fill="#5B6B88" letter-spacing="2">LLENAR 50 LITROS</text>
+<rect x="${890 - pw}" y="${y + 28}" width="${pw}" height="48" rx="24" fill="#FFF1D6"/><text x="${890 - pw / 2}" y="${y + 61}" font-size="24" font-weight="700" fill="#9A5B00" text-anchor="middle">${dif}</text>`;
+    filas.forEach(([et, v, c], i) => {
+      const ry = y + 84 + i * fh, w = Math.round(150 + (hi > lo ? (v - lo) / (hi - lo) : 1) * 470), bh = Math.max(16, Math.min(30, fh - 44));
+      cuerpo += `\n<text x="${x0}" y="${ry + 26}" font-size="26" font-weight="700" fill="#0B2350">${esc(et)}</text>
+<rect x="${x0}" y="${ry + 38}" width="${w}" height="${bh}" rx="${bh / 2}" fill="${c}"/>
+<text x="${x0 + w + 16}" y="${ry + 38 + bh / 2 + 11}" font-size="32" font-weight="800" fill="#0B2350">${eur2(v)} €</text>`;
     });
   } else {
     const ante = [['Dónde repostar más barato en'], ['Cómo pagar menos gasolina en'], ['Gasolineras baratas en']][hash(x.url + datos.dia) % 3];

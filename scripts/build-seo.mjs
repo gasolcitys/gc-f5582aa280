@@ -607,12 +607,18 @@ if (process.env.PIN_DATOS) {
   const ccaaDe = {};
   for (const e of L) if (e.IDProvincia && e.IDCCAA) ccaaDe[e.IDProvincia] = e.IDCCAA;
   const est1 = s => s && { marca: nombre(s), dir: sitio(s), mun: s.munName || '' };
-  const zona = r => Object.fromEntries(MAIN.filter(f => r.f[f]).map(f => [f, { min: r.f[f].min, avg: r.f[f].avg, max: r.f[f].max, est: est1(r.f[f].baratas[0]) }]));
+  // top: las 5 más baratas (para el pin de ranking); hist: medias diarias de los últimos 30 días (para el de tendencia)
+  const zona = r => Object.fromEntries(MAIN.filter(f => r.f[f]).map(f => [f, { n: r.f[f].n, min: r.f[f].min, avg: r.f[f].avg, max: r.f[f].max, est: est1(r.f[f].baratas[0]),
+    top: r.f[f].baratas.slice(0, 5).map(s => ({ ...est1(s), p: s.p[f] })) }]));
+  const hist30 = clave => serie(clave).slice(-30).map(x => [x.d, ...x.v]);
+  const rankP = provincias.filter(x => x.r.f.g95).sort((a, b) => a.r.f.g95.avg - b.r.f.g95.avg);
   const lugares = [
-    ...provincias.map(P => ({ url: P.url, tipo: ['provincia', 'comunidad', 'ciudad'][P.tipo], nombre: P.name, prov: P.name, ccaa: ccaaDe[P.id], n: P.r.n, f: zona(P.r) })),
-    ...conPagina.map(m => ({ url: m.url, tipo: 'municipio', nombre: m.name, prov: m.prov.name, capital: m.capital, ccaa: ccaaDe[m.prov.id], n: m.r.n, f: zona(m.r) }))
+    ...provincias.map(P => ({ url: P.url, tipo: ['provincia', 'comunidad', 'ciudad'][P.tipo], nombre: P.name, prov: P.name, ccaa: ccaaDe[P.id], n: P.r.n, f: zona(P.r),
+      pos: rankP.indexOf(P) + 1, de: rankP.length, hist: hist30('p' + P.id) })),
+    ...conPagina.map(m => ({ url: m.url, tipo: 'municipio', nombre: m.name, prov: m.prov.name, capital: m.capital, ccaa: ccaaDe[m.prov.id], n: m.r.n, f: zona(m.r), hist: hist30('m' + m.id) }))
   ].filter(x => x.f.g95 || x.f.diesel);
-  await writeFile(process.env.PIN_DATOS, JSON.stringify({ dia: DIA, fecha: FECHA_CORTA, diaSemana, oficial: raw.Fecha, lugares }));
+  await writeFile(process.env.PIN_DATOS, JSON.stringify({ dia: DIA, fecha: FECHA_CORTA, diaSemana, oficial: raw.Fecha,
+    es: { g95: ES.f.g95.avg, diesel: ES.f.diesel.avg, hist: hist30('es') }, lugares }));
 }
 
 await writeFile(F_ESTADO, JSON.stringify(estado));
