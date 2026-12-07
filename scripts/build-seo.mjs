@@ -152,7 +152,9 @@ const L = raw.ListaEESSPrecio;
 if (!Array.isArray(L) || L.length < 5000) throw new Error('Respuesta oficial incompleta');
 
 const [fd, fm, fy] = raw.Fecha.split(' ')[0].split('/').map(Number);
-const hora = raw.Fecha.split(' ')[1].slice(0, 5);
+// el Ministerio da la hora sin cero delante (8:15:42): sin arreglarla salía «8:15:» en la página y una fecha no válida en el sitemap
+const [hh, mi] = raw.Fecha.split(' ')[1].split(':');
+const hora = `${+hh}:${mi}`;
 const DIA = `${fy}-${String(fm).padStart(2, '0')}-${String(fd).padStart(2, '0')}`;
 const diaSemana = DIAS[new Date(Date.UTC(fy, fm - 1, fd)).getUTCDay()];
 const FECHA = `${fd} de ${MESES[fm - 1]} de ${fy}`;           // 17 de noviembre de 2026
@@ -160,7 +162,7 @@ const FECHA_CORTA = `${fd} de ${MESES[fm - 1]}`;                  // 17 de novie
 const FECHA_LARGA = `${diaSemana} ${FECHA}`;                       // martes 17 de noviembre de 2026
 // hora peninsular: +01:00 en invierno, +02:00 en verano
 const TZ = (() => { const m = new Date(Date.UTC(fy, fm - 1, fd, 12)).toLocaleString('en-US', { timeZone: 'Europe/Madrid', timeZoneName: 'shortOffset' }).match(/GMT([+-]\d+)/); const h = m ? +m[1] : 1; return `${h < 0 ? '-' : '+'}${String(Math.abs(h)).padStart(2, '0')}:00`; })();
-const ISO = `${DIA}T${hora}:00${TZ}`;
+const ISO = `${DIA}T${hh.padStart(2, '0')}:${mi}:00${TZ}`;
 
 const est = L.map(e => {
   const p = {};
@@ -967,7 +969,9 @@ for (const p of paginas) {
 
 /* ---------- sitemap ---------- */
 const fijas = [['/', 1], ['/estadisticas.html', 0.7]];
-const urls = [...fijas.map(([u, pr]) => ({ u, pr, mod: ISO.slice(0, 10) })), ...paginas.map(p => ({ u: p.url, pr: p.prioridad, mod: estado.paginas[p.url].mod }))];
+// fechas guardadas por versiones anteriores con la hora mal formada (2026-12-01T8:15::00+01:00)
+const fechaValida = m => m.replace(/T(\d):/, 'T0$1:').replace('::', ':');
+const urls = [...fijas.map(([u, pr]) => ({ u, pr, mod: ISO.slice(0, 10) })), ...paginas.map(p => ({ u: p.url, pr: p.prioridad, mod: fechaValida(estado.paginas[p.url].mod) }))];
 await writeFile(new URL('sitemap.xml', ROOT), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(x => `  <url><loc>${SITE}${x.u}</loc><lastmod>${x.mod}</lastmod><changefreq>${x.u === '/' ? 'weekly' : x.u === '/' + SOBRE ? 'monthly' : 'daily'}</changefreq><priority>${x.pr.toFixed(1)}</priority></url>`).join('\n')}

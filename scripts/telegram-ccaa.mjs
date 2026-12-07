@@ -141,7 +141,8 @@ function mensajesComunidad(idCcaa, estaciones, fecha) {
     .map(id => bloqueProvincia(id, porProv.get(id)));
 
   const [d, m, a] = fecha.split(' ')[0].split('/').map(Number);
-  const hora = fecha.split(' ')[1].slice(0, 5);
+  const [hh, mi] = fecha.split(' ')[1].split(':');
+  const hora = `${+hh}:${mi}`;
   const dia = new Date(Date.UTC(a, m - 1, d, 12));
   const cabecera = `⛽ <b>Gasolineras más baratas · ${esc(CCAA[idCcaa])}</b>\n` +
     `📅 ${DIAS[dia.getUTCDay()]} ${d} de ${MESES[m - 1]} · precios de las ${hora}`;
