@@ -1,5 +1,6 @@
 // Genera las páginas «Precio de la gasolina hoy en…» para España, las 52 provincias y cada municipio con
-// 5 o más gasolineras (todas las capitales incluidas), con los precios oficiales del Ministerio.
+// 5 o más gasolineras (todas las capitales incluidas), con los precios oficiales del Ministerio. También una página por
+// marca (/precio-gasolina/marcas/<marca>/), su índice y la de gasolineras low cost (/precio-gasolina/low-cost/).
 // Todo el contenido va escrito en el HTML (sin depender de JavaScript) para que los buscadores lo lean entero.
 //
 // Uso: node scripts/build-seo.mjs [ruta-json-oficial]        (sin ruta, lo descarga)
@@ -231,11 +232,42 @@ for (const m of conPagina) m.r = resumen(m.lista);
 for (const m of municipios) m.label = m.capital && m.name === m.prov.name ? `${m.name} capital` : m.name;
 for (const P of provincias) P.label = P.tipo === 2 ? P.name : P.tipo === 1 ? P.name : `la provincia de ${P.name}`;
 
+/* ---------- marcas con página propia ---------- */
+// Lo que se busca es «precio repsol hoy», «ballenoil precio»…: las 15 marcas con más gasolineras, las cadenas low cost
+// y de supermercado (LOWCOST) con 5 o más, y las que ya tenían página (para no romper enlaces ya indexados).
+// Solo el nombre en texto, sin logotipos. Cepsa cuenta como Moeve (ver marca()).
+const MARCAS_TOP = 15;
+const NOMBRE_MARCA = { bp: 'BP', q: 'Q8', gmoil: 'GM Oil', eleclerc: 'E.Leclerc', autonetoil: 'Autonet&Oil' };   // si el rótulo viene escrito de varias formas
+const ALIAS_MARCA = { moeve: 'Cepsa' };
+const SUPER = new Set(['carrefour', 'alcampo', 'eroski', 'bonarea', 'supeco', 'eleclerc', 'costco']);
+const MARCAS = (() => {
+  const g = new Map();
+  for (const s of est) {
+    const k = s.marca ? claveMarca(s.marca) : '';
+    if (!k) continue;
+    if (!g.has(k)) g.set(k, { k, l: [], nombres: {} });
+    const x = g.get(k); x.l.push(s); x.nombres[s.marca] = (x.nombres[s.marca] || 0) + 1;
+  }
+  const todas = [...g.values()].map(x => {
+    const nm = NOMBRE_MARCA[x.k] || Object.entries(x.nombres).sort((a, b) => b[1] - a[1])[0][0];
+    const sl = slug(nm);
+    return { k: x.k, l: x.l, n: x.l.length, nombre: nm, alias: ALIAS_MARCA[x.k] || '', slug: sl, url: `/${BASE}/marcas/${sl}/`, lc: LOWCOST.has(x.k) || x.k.includes('lowcost') };
+  }).sort((a, b) => b.n - a.n);
+  const top = new Set(todas.slice(0, MARCAS_TOP));
+  return todas.filter(B => B.slug && (top.has(B) || (LOWCOST.has(B.k) && B.n >= MIN_GASOLINERAS) || !!estado.paginas[B.url]))
+    .map(B => ({ ...B, r: resumen(B.l) })).filter(B => B.r.f.g95 || B.r.f.diesel);
+})();
+const MARCA = new Map(MARCAS.map(B => [B.k, B]));
+const MARCAS_G = MARCAS.filter(B => B.r.f.g95).sort((a, b) => a.r.f.g95.avg - b.r.f.g95.avg);   // de la más barata a la más cara
+const LCR = resumen(est.filter(s => s.lc)), NOLC = resumen(est.filter(s => !s.lc));
+
 /* ---------- histórico diario (medias de gasolina 95 y diésel) ---------- */
 const hoyH = hist.dias[DIA] = {};
 hoyH.es = [ES.f.g95.avg, ES.f.diesel.avg];
 for (const P of provincias) if (P.r.f.g95 && P.r.f.diesel) hoyH['p' + P.id] = [P.r.f.g95.avg, P.r.f.diesel.avg];
 for (const m of conPagina) if (m.r.f.g95 && m.r.f.diesel) hoyH['m' + m.id] = [m.r.f.g95.avg, m.r.f.diesel.avg];
+for (const B of MARCAS) if (B.r.f.g95 && B.r.f.diesel) hoyH['b:' + B.slug] = [B.r.f.g95.avg, B.r.f.diesel.avg];
+if (LCR.f.g95 && LCR.f.diesel) hoyH.lc = [LCR.f.g95.avg, LCR.f.diesel.avg];
 const diasOrden = Object.keys(hist.dias).sort().slice(-120);
 hist.dias = Object.fromEntries(diasOrden.map(d => [d, hist.dias[d]]));
 function serie(clave) { return diasOrden.filter(d => hist.dias[d][clave]).map(d => ({ d, v: hist.dias[d][clave] })); }
@@ -282,9 +314,10 @@ function kpis(r, ref) {
 }
 const MUNI = new Map(municipios.map(m => [m.id, m]));
 // Una fila de las listas «las más baratas»: marca, municipio (en provincias y España), dirección y precio
+// (conMunicipio = 2: también la provincia, para las listas de toda España de una marca o de las low cost)
 function filaRank(s, id, conMunicipio, otro) {
   const m = MUNI.get(s.mun);
-  const lugar = conMunicipio ? (m.pagina ? `<a href="${m.url}">${esc(m.name)}</a>` : esc(m.name)) + ' · ' : '';
+  const lugar = conMunicipio ? (m.pagina ? `<a href="${m.url}">${esc(m.name)}</a>` : esc(m.name)) + (conMunicipio === 2 && m.prov.name !== m.name ? ` (${esc(m.prov.name)})` : '') + ' · ' : '';
   const extra = otro && s.p[otro] ? ` · ${FUELS.find(x => x[0] === otro)[1]} ${eur(s.p[otro])} €` : '';
   const tag = otro !== undefined && s.h24 ? '<span class="tag">24 h</span>' : '';
   return `<li><span class="who"><b>${esc(nombre(s))}${tag}</b><small>${lugar}${esc(sitio(s))}${extra}</small></span><span class="p">${precio(s.p[id], false)}<span> €/l</span></span></li>`;
@@ -358,11 +391,24 @@ function tablaMarcas(donde, lista, max) {
   // las marcas con más gasolineras (Repsol, Moeve, Galp… son las que más se buscan), ordenadas por precio
   const vis = grupos.length > max ? grupos.filter(x => [...grupos].sort((a, b) => b.n - a.n).slice(0, max).includes(x)) : grupos;
   const celda = f => (f ? precio(f.avg, false) + (f.min < f.avg - 0.0005 ? `<small>desde ${eur(f.min)}</small>` : '') : '—');
-  const tr = vis.map(x => `<tr data-g95="${x.f.g95?.avg ?? ''}" data-diesel="${x.f.diesel?.avg ?? ''}" data-n="${x.n}"><td>${esc(x.nombre)}${x.lc ? '<span class="tag">low cost</span>' : ''}</td><td class="n">${celda(x.f.g95)}</td><td class="n">${celda(x.f.diesel)}</td><td class="n num">${miles(x.n)}</td></tr>`).join('');
+  // las marcas con página propia, enlazadas y con su nombre de siempre (GM Oil / Gmoil → GM Oil)
+  const pag = x => MARCA.get(claveMarca(x.nombre));
+  const nm = x => (pag(x) ? pag(x).nombre : x.nombre);
+  const tr = vis.map(x => `<tr data-g95="${x.f.g95?.avg ?? ''}" data-diesel="${x.f.diesel?.avg ?? ''}" data-n="${x.n}"><td>${pag(x) ? `<a href="${pag(x).url}">${esc(nm(x))}</a>` : esc(x.nombre)}${x.lc ? '<span class="tag">low cost</span>' : ''}</td><td class="n">${celda(x.f.g95)}</td><td class="n">${celda(x.f.diesel)}</td><td class="n num">${miles(x.n)}</td></tr>`).join('');
   const barata = vis.find(x => x.f.g95);
   const cara = [...vis].reverse().find(x => x.f.g95 && (x.n >= 2 || vis.length < 4));
-  const frase = barata && cara && barata !== cara ? `Hoy la marca más barata en gasolina 95 es <strong>${esc(barata.nombre)}</strong> (${eur(barata.f.g95.avg)} €/l de media) y una de las más caras, ${esc(cara.nombre)} (${eur(cara.f.g95.avg)} €/l).` : '';
-  return `<section><h2>Precio de la gasolina por marcas en ${esc(donde)}</h2><p class="intro">${frase} Precio medio de cada marca en €/litro${grupos.length > max ? ` (las ${max} marcas con más gasolineras)` : ''}.</p><div class="tbl-wrap"><table class="sortable"><thead><tr><th>Marca</th><th class="n"><button type="button" data-k="g95" aria-sort="ascending">Gasolina 95</button></th><th class="n"><button type="button" data-k="diesel">Diésel</button></th><th class="n"><button type="button" data-k="n" data-desc="1">Gasolineras</button></th></tr></thead><tbody>${tr}</tbody></table></div></section>`;
+  const frase = barata && cara && barata !== cara ? `Hoy la marca más barata en gasolina 95 es <strong>${esc(nm(barata))}</strong> (${eur(barata.f.g95.avg)} €/l de media) y una de las más caras, ${esc(nm(cara))} (${eur(cara.f.g95.avg)} €/l).` : '';
+  return `<section><h2>Precio de la gasolina por marcas en ${esc(donde)}</h2><p class="intro">${frase} Precio medio de cada marca en €/litro${grupos.length > max ? ` (las ${max} marcas con más gasolineras)` : ''}.</p><div class="tbl-wrap"><table class="sortable"><thead><tr><th>Marca</th><th class="n"><button type="button" data-k="g95" aria-sort="ascending">Gasolina 95</button></th><th class="n"><button type="button" data-k="diesel">Diésel</button></th><th class="n"><button type="button" data-k="n" data-desc="1">Gasolineras</button></th></tr></thead><tbody>${tr}</tbody></table></div><p class="legend">${vis.some(pag) ? '<span>Toca una marca para ver su precio en toda España.</span>' : ''}<span><a href="/${BASE}/marcas/">Todas las marcas</a> · <a href="/${BASE}/low-cost/">Gasolineras low cost</a></span></p></section>`;
+}
+// Tabla de las marcas con página propia (índice de marcas y página de low cost)
+function tablaListaMarcas(lista) {
+  const c = (B, id) => {
+    const f = B.r.f[id];
+    return f ? semaforo(ES, id, f.avg) + precio(f.avg, false) + (f.n > 1 && f.min < f.avg - 0.0005 ? `<small>desde ${eur(f.min)}</small>` : '') : '—';
+  };
+  const filas = [...lista].sort((a, b) => (a.r.f.g95?.avg ?? 9) - (b.r.f.g95?.avg ?? 9) || (a.r.f.diesel?.avg ?? 9) - (b.r.f.diesel?.avg ?? 9));
+  const tr = filas.map(B => `<tr data-g95="${B.r.f.g95?.avg ?? ''}" data-diesel="${B.r.f.diesel?.avg ?? ''}" data-n="${B.n}"><td><a href="${B.url}">${esc(B.nombre)}</a>${B.lc ? '<span class="tag">low cost</span>' : ''}</td><td class="n">${c(B, 'g95')}</td><td class="n">${c(B, 'diesel')}</td><td class="n num">${miles(B.n)}</td></tr>`).join('');
+  return `<div class="tbl-wrap"><table class="sortable"><thead><tr><th>Marca</th><th class="n"><button type="button" data-k="g95" aria-sort="ascending">Gasolina 95</button></th><th class="n"><button type="button" data-k="diesel">Diésel</button></th><th class="n"><button type="button" data-k="n" data-desc="1">Gasolineras</button></th></tr></thead><tbody>${tr}</tbody></table></div><p class="legend"><span>Precio medio de cada marca en toda España, en €/litro.</span><span><i class="dot s1"></i>Por debajo de lo normal en España</span><span><i class="dot s3"></i>Por encima</span></p>`;
 }
 function preguntaLowCost(donde, lista) {
   const lc = datosLowCost(lista);
@@ -425,7 +471,7 @@ function faq(preguntas) {
 const SCRIPT_TABLAS = `<script>document.querySelectorAll('table.sortable').forEach(function(t){t.querySelectorAll('th button').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k,d=!!b.dataset.desc,tb=t.tBodies[0],rows=[].slice.call(tb.rows);rows.sort(function(x,y){var a=parseFloat(x.dataset[k]),c=parseFloat(y.dataset[k]);if(isNaN(a))return 1;if(isNaN(c))return-1;return d?c-a:a-c});rows.forEach(function(r){tb.appendChild(r)});t.querySelectorAll('th button').forEach(function(o){o.removeAttribute('aria-sort')});b.setAttribute('aria-sort',d?'descending':'ascending')})})});</script>`;
 
 function piePagina() {
-  return `<footer><div class="wrap"><h2>Precio de la gasolina hoy por provincias</h2><ul class="provs">${[...provincias].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(P => `<li><a href="${P.url}">${esc(P.name)}</a></li>`).join('')}</ul><div class="legal"><span>Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (Geoportal de Gasolineras). GasolCitys no está vinculada al Ministerio. Los precios pueden cambiar a lo largo del día.</span><span><a href="/">GasolCitys</a> · <a href="/${BASE}/">Precios de hoy</a> · <a href="/estadisticas.html">Estadísticas</a> · <a href="/${SOBRE}">Quiénes somos</a> · <a href="/privacidad.html">Privacidad</a></span></div></div></footer>`;
+  return `<footer><div class="wrap"><h2>Precio de la gasolina hoy por provincias</h2><ul class="provs">${[...provincias].sort((a, b) => a.name.localeCompare(b.name, 'es')).map(P => `<li><a href="${P.url}">${esc(P.name)}</a></li>`).join('')}</ul><div class="legal"><span>Fuente: Ministerio para la Transición Ecológica y el Reto Demográfico (Geoportal de Gasolineras). GasolCitys no está vinculada al Ministerio. Los precios pueden cambiar a lo largo del día.</span><span><a href="/">GasolCitys</a> · <a href="/${BASE}/">Precios de hoy</a> · <a href="/${BASE}/marcas/">Precio por marcas</a> · <a href="/${BASE}/low-cost/">Gasolineras low cost</a> · <a href="/estadisticas.html">Estadísticas</a> · <a href="/${SOBRE}">Quiénes somos</a> · <a href="/privacidad.html">Privacidad</a></span></div></div></footer>`;
 }
 
 const SOBRE = 'sobre-nosotros/';
@@ -677,6 +723,209 @@ ${serie('es').length >= 3 ? `<section><h2>Evolución del precio en España</h2>$
   });
 }
 
+/* ---------- marcas y low cost ---------- */
+const ISLAS = new Set(['35', '38', '51', '52']);
+const NOTA_ISLAS = 'En Canarias, Ceuta y Melilla los impuestos son más bajos.';
+const FAQ_FUENTE = ['¿De dónde salen estos precios y cada cuánto se actualizan?', 'Son los precios oficiales que cada gasolinera está obligada a comunicar al Ministerio para la Transición Ecológica. Esta página se actualiza varias veces al día y la app GasolCitys, cada 30 minutos.'];
+const FAQ_CALIDAD = 'Toda la gasolina y el gasóleo que se venden en España tienen que cumplir las mismas especificaciones de calidad. Las diferencias están sobre todo en los aditivos de algunos carburantes «premium» y en el servicio: muchas low cost son de autoservicio.';
+const nombreMarca = B => (B.alias ? `${B.nombre} (${B.alias})` : B.nombre);   // Moeve (Cepsa)
+const difTxt = d => (Math.abs(d) < 0.0005 ? 'lo mismo' : `${cts(d)} céntimos ${d < 0 ? 'menos' : 'más'}`);
+const cambio = x => (Math.abs(x) < 0.0015 ? 'se mantiene' : `${x < 0 ? 'ha bajado' : 'ha subido'} ${cts(x)} céntimos`);
+const yLista = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} y ${a.at(-1)}` : a[0] || '');   // «A, B y C»
+// «Getafe (Madrid)»; en HTML, con enlace a la página del municipio si la tiene
+function lugarDe(s, html) {
+  const m = MUNI.get(s.mun), prov = m.prov.name !== m.name ? ` (${m.prov.name})` : '';
+  return html ? (m.pagina ? `<a href="${m.url}">${esc(m.name)}</a>` : esc(m.name)) + esc(prov) : m.name + prov;
+}
+// La primera descripción que cabe en lo que enseña Google (unos 160 caracteres); si ninguna cabe, la más corta
+const ajusta = (...opciones) => opciones.find(t => t.length <= 160) || opciones.at(-1);
+const kpi = (titulo, v, nota) => `<div class="kpi"><small>${titulo}</small><strong class="num">${eur(v)}<span>€/l</span></strong><p>${nota}</p></div>`;
+const porProvincias = lista => provincias.map(P => { const l = lista.filter(s => s.prov === P.id); return l.length ? { P, l, r: resumen(l) } : null; }).filter(Boolean);
+// Precio de una marca en cada provincia; el semáforo la compara con el resto de gasolineras de esa provincia
+function tablaMarcaProvincias(filas, quien) {
+  const c = (x, id) => { const f = x.r.f[id]; return f ? semaforo(x.P.r, id, f.avg) + precio(f.avg, false) + (f.n > 1 && f.min < f.avg - 0.0005 ? `<small>desde ${eur(f.min)}</small>` : '') : '—'; };
+  const tr = [...filas].sort((a, b) => (a.r.f.g95?.avg ?? 9) - (b.r.f.g95?.avg ?? 9)).map(x => `<tr data-g95="${x.r.f.g95?.avg ?? ''}" data-diesel="${x.r.f.diesel?.avg ?? ''}" data-n="${x.r.n}"><td><a href="${x.P.url}">${esc(x.P.name)}</a></td><td class="n">${c(x, 'g95')}</td><td class="n">${c(x, 'diesel')}</td><td class="n num">${miles(x.r.n)}</td></tr>`).join('');
+  return `<div class="tbl-wrap"><table class="sortable"><thead><tr><th>Provincia</th><th class="n"><button type="button" data-k="g95" aria-sort="ascending">Gasolina 95</button></th><th class="n"><button type="button" data-k="diesel">Diésel</button></th><th class="n"><button type="button" data-k="n" data-desc="1">Gasolineras</button></th></tr></thead><tbody>${tr}</tbody></table></div><p class="legend"><span>Precio medio de ${esc(quien)} en cada provincia, en €/litro.</span><span><i class="dot s1"></i>Barata para su provincia</span><span><i class="dot s2"></i>Precio medio</span><span><i class="dot s3"></i>Cara</span></p>`;
+}
+
+// Una página por marca: «precio repsol hoy», «ballenoil precio», «petroprix precio hoy»…
+for (const B of MARCAS) {
+  const r = B.r, g = r.f.g95, d = r.f.diesel, N = B.nombre, NA = nombreMarca(B);
+  const filas = porProvincias(B.l);
+  const conG = filas.filter(x => x.r.f.g95 && x.P.r.f.g95);
+  const debajo = conG.filter(x => x.r.f.g95.avg < x.P.r.f.g95.avg - 0.0005).length;
+  const minN = B.n >= 60 ? 3 : 1;   // en las marcas grandes, solo las provincias con unas cuantas gasolineras
+  const ordP = conG.filter(x => x.r.f.g95.n >= minN).sort((a, b) => a.r.f.g95.avg - b.r.f.g95.avg);
+  const masHay = [...filas].sort((a, b) => b.r.n - a.r.n)[0];
+  const pos = MARCAS_G.indexOf(B) + 1;
+  const [ref, refLbl, refCorto] = B.lc ? [NOLC, 'las gasolineras que no son low cost', 'las que no son low cost'] : [LCR, 'las gasolineras low cost', 'las low cost'];
+  const unaSola = B.n === 1;
+
+  const txt = [];
+  const tg = g ? `<strong>${eur(g.avg)} € el litro de gasolina 95</strong>` : '', td = d ? `<strong>${eur(d.avg)} € el ${g ? 'de' : 'litro de'} diésel</strong>` : '';
+  txt.push(`Hoy, ${FECHA_LARGA}, ${unaSola ? `la única gasolinera ${esc(N)} cobra` : `las ${miles(B.n)} gasolineras ${esc(N)} de España cobran`} de media ${[tg, td].filter(Boolean).join(' y ')}, según los precios oficiales que comunican al Ministerio.`);
+  if (g) {
+    const dg = g.avg - ES.f.g95.avg;
+    txt.push(Math.abs(dg) < 0.002 ? `La gasolina 95 está en línea con la media de España (${eur(ES.f.g95.avg)} €).` : `Son <strong>${cts(dg)} céntimos ${dg < 0 ? 'menos' : 'más'}</strong> por litro de gasolina 95 que la media de España (${eur(ES.f.g95.avg)} €): ${eur2(Math.abs(dg) * 50)} € ${dg < 0 ? 'menos' : 'más'} en un depósito de 50 litros.${d ? ` En diésel, ${difTxt(d.avg - ES.f.diesel.avg)} que la media (${eur(ES.f.diesel.avg)} €).` : ''}`);
+  }
+  if (g && ref.f.g95) { const dl = g.avg - ref.f.g95.avg; txt.push(`Frente a ${refLbl} (${eur(ref.f.g95.avg)} € de media), la gasolina 95 de ${esc(N)} sale ${Math.abs(dl) < 0.002 ? 'a un precio parecido' : `${cts(dl)} céntimos ${dl < 0 ? 'más barata' : 'más cara'}`}.`); }
+  if (g) { const b = g.baratas[0]; txt.push(`La gasolina 95 ${esc(N)} más barata de hoy está en <strong>${lugarDe(b, true)}</strong>, ${esc(sitio(b))}, a ${eur(b.p.g95)} €/l${g.n > 1 ? `, y la más cara llega a ${eur(g.max)} €/l` : ''}.`); }
+  if (pos && MARCAS_G.length > 3) txt.push(`De las ${MARCAS_G.length} marcas que comparamos, ${esc(N)} es hoy la <strong>número ${pos}</strong> en gasolina 95 más barata (<a href="/${BASE}/marcas/">ver todas</a>).`);
+  const v = variacion('b:' + B.slug, 7);
+  if (v) txt.push(`En la última semana, la gasolina 95 de ${esc(N)} ${cambio(v.g95)} y el diésel ${cambio(v.diesel)}.`);
+  if (r.h24) txt.push(`${r.h24 === 1 ? '1 de sus gasolineras abre' : `${miles(r.h24)} de sus gasolineras abren`} las 24 horas todos los días.`);
+
+  const debajoTxt = debajo === 0 ? `En ninguna de las ${conG.length} provincias donde está cobra ${N} la gasolina 95 por debajo de la media de la provincia.` : debajo === conG.length ? `En las ${conG.length} provincias donde está, ${N} cobra la gasolina 95 por debajo de la media de la provincia.` : `En ${debajo} de las ${conG.length} provincias donde está, ${N} cobra la gasolina 95 por debajo de la media de la provincia.`;
+  const provTxt = [];
+  if (conG.length === 1) {
+    const x = conG[0], dx = x.r.f.g95.avg - x.P.r.f.g95.avg;
+    provTxt.push(`${esc(N)} solo tiene gasolineras en <a href="${x.P.url}">${esc(x.P.name)}</a>, donde cobra la gasolina 95 ${Math.abs(dx) < 0.0005 ? 'igual que' : `${cts(dx)} céntimos ${dx < 0 ? 'por debajo de' : 'por encima de'}`} la media de la provincia (${eur(x.P.r.f.g95.avg)} €).`);
+  } else if (conG.length > 1) {
+    provTxt.push(esc(debajoTxt));
+    if (ordP.length >= 2) provTxt.push(`Donde más barata sale es en <a href="${ordP[0].P.url}">${esc(ordP[0].P.name)}</a> (${eur(ordP[0].r.f.g95.avg)} €/l de media) y donde más cara, en <a href="${ordP.at(-1).P.url}">${esc(ordP.at(-1).P.name)}</a> (${eur(ordP.at(-1).r.f.g95.avg)} €/l).${ISLAS.has(ordP[0].P.id) ? ' ' + NOTA_ISLAS : ''}`);
+  }
+  provTxt.push('Comparar cada marca con las gasolineras de su provincia es lo más justo: su precio medio en España depende también de dónde están.');
+
+  const preguntas = [];
+  preguntas.push([`¿A cuánto está hoy la gasolina en ${NA}?`, `Con los precios oficiales del ${FECHA}, ${unaSola ? `la gasolinera ${N} cobra` : `las gasolineras ${N} cobran`} de media ${[g ? `${eur(g.avg)} €/l la gasolina 95` : '', d ? `${eur(d.avg)} €/l el diésel` : ''].filter(Boolean).join(' y ')}${r.f.g98 ? `; la gasolina 98, ${eur(r.f.g98.avg)} €/l` : ''}.${g && g.n > 1 ? ` Cambia de una gasolinera a otra: la gasolina 95 va de ${eur(g.min)} a ${eur(g.max)} €/l.` : ''}`]);
+  if (B.k === 'moeve') preguntas.push(['¿Moeve es lo mismo que Cepsa?', 'Sí. Cepsa cambió su nombre a Moeve en 2024 y sus gasolineras van cambiando el rótulo poco a poco. Aquí se cuentan juntas las que ya se llaman Moeve y las que todavía aparecen como Cepsa en los datos oficiales.']);
+  if (g) preguntas.push([`¿${N} es más cara o más barata que la media?`, `Hoy la gasolina 95 en ${N} sale ${difTxt(g.avg - ES.f.g95.avg)} por litro que la media de España (${eur(ES.f.g95.avg)} €/l)${d ? ` y el diésel, ${difTxt(d.avg - ES.f.diesel.avg)} (${eur(ES.f.diesel.avg)} €/l)` : ''}.${conG.length > 1 ? ` ${debajoTxt}` : ''}`]);
+  if (g) { const b = g.baratas[0], bd = d && d.baratas[0]; preguntas.push([`¿Dónde está la gasolinera ${N} más barata hoy?`, `La gasolina 95 ${N} más barata está en ${lugarDe(b)}, ${sitio(b)}, a ${eur(b.p.g95)} €/l${!bd ? '' : bd === b ? `, y es también la que tiene el diésel más barato (${eur(bd.p.diesel)} €/l)` : `, y el diésel más barato, en ${lugarDe(bd)}, ${sitio(bd)}, a ${eur(bd.p.diesel)} €/l`}. Son precios oficiales del ${FECHA}.`]); }
+  if (ordP.length >= 2) preguntas.push([`¿En qué provincia está más barata ${N}?`, `${minN > 1 ? `De las provincias con al menos ${minN} gasolineras ${N}` : `De las provincias donde hay gasolineras ${N}`}, hoy la más barata en gasolina 95 es ${ordP[0].P.name} (${eur(ordP[0].r.f.g95.avg)} €/l de media) y la más cara, ${ordP.at(-1).P.name} (${eur(ordP.at(-1).r.f.g95.avg)} €/l).${ISLAS.has(ordP[0].P.id) ? ' ' + NOTA_ISLAS : ''}`]);
+  if (B.lc && g && NOLC.f.g95) preguntas.push([`¿${N} es una gasolinera low cost?`, `Sí, GasolCitys la cuenta entre las low cost (${SUPER.has(B.k) ? 'es una gasolinera de supermercado' : 'es una cadena de bajo coste'}). Hoy su gasolina 95 sale ${difTxt(g.avg - NOLC.f.g95.avg)} por litro que la media de las gasolineras que no son low cost (${eur(NOLC.f.g95.avg)} €/l).`]);
+  if (!B.lc && g && LCR.f.g95) {
+    const dl = g.avg - LCR.f.g95.avg, k = B.l.filter(s => s.p.g95 && s.p.g95 < LCR.f.g95.avg).length;
+    preguntas.push([`¿Es más barato repostar en ${N} o en una low cost?`, dl > 0.002 ? `De media, en una low cost: hoy cobran la gasolina 95 a ${eur(LCR.f.g95.avg)} €/l, ${cts(dl)} céntimos menos que ${N} (${eur(g.avg)} €/l).${k ? ` Aun así, ${k === 1 ? 'hay 1 gasolinera' : `hay ${miles(k)} gasolineras`} ${N} por debajo de esa media de las low cost.` : ''}` : `Hoy la gasolina 95 de ${N} (${eur(g.avg)} €/l) sale ${difTxt(dl)} que la media de las low cost (${eur(LCR.f.g95.avg)} €/l).`]);
+  }
+  preguntas.push([`¿Cuántas gasolineras ${N} hay en España?`, `Según los datos oficiales, hoy hay ${unaSola ? '1 gasolinera' : `${miles(B.n)} gasolineras`} ${N} con precios publicados${filas.length > 1 ? ` en ${filas.length} provincias; donde más hay es en ${masHay.P.name} (${miles(masHay.r.n)})` : ` en ${masHay.P.name}`}. ${r.h24 ? `${r.h24 === 1 ? 'Una abre' : `${miles(r.h24)} abren`} las 24 horas todos los días.` : 'Ninguna abre las 24 horas todos los días.'}`]);
+  preguntas.push(FAQ_FUENTE);
+
+  const bb = g ? g.baratas[0] : d.baratas[0], dg = g ? g.avg - ES.f.g95.avg : d.avg - ES.f.diesel.avg;
+  const titleT = g ? `Precio ${NA} hoy: gasolina 95 a ${eur(g.avg)} € de media` : `Precio ${NA} hoy: diésel a ${eur(d.avg)} € de media`;
+  const descD = (conDiesel, deEspana, conProv) => `Hoy ${FECHA_CORTA}, ${NA}: ${[g ? `gasolina 95 a ${eur(g.avg)} €` : '', d && (conDiesel || !g) ? `diésel a ${eur(d.avg)} €` : ''].filter(Boolean).join(' y ')} de media, ${Math.abs(dg) < 0.0005 ? 'igual que' : `${cts(dg)} cts ${dg < 0 ? 'menos' : 'más'} que`} la media${deEspana ? ' de España' : ''}. La más barata, ${eur(g ? g.min : d.min)} € en ${conProv ? lugarDe(bb) : MUNI.get(bb.mun).name}.`;
+  const desc = ajusta(descD(1, 1, 1), descD(1, 0, 1), descD(1, 0, 0), descD(0, 1, 1), descD(0, 0, 0));
+  const nLista = (g || d).n;
+  const otras = MARCAS.filter(x => x !== B && x.r.f.g95);
+  const body = `
+<section><h2>Las gasolineras ${esc(N)} más baratas hoy</h2><p class="intro">${nLista <= 10 ? `Todas las gasolineras ${esc(N)} ordenadas por el precio del litro` : `Las 10 gasolineras ${esc(N)} con el litro más barato de toda España`}, con los datos oficiales del ${FECHA}.</p><div class="grid2">${ranking(r, 'g95', 2, N)}${ranking(r, 'diesel', 2, N)}</div>${ctaMini()}</section>
+<section><h2>Precio de ${esc(N)} hoy frente a la media de España</h2><div class="prose">${txt.map(p => `<p>${p}</p>`).join('')}</div>${comparar(N, r, [['la media de España', ES], [refCorto, ref]])}</section>
+<section><h2>Precio de ${esc(N)} por provincias</h2><p class="intro">${provTxt.join(' ')}</p>${tablaMarcaProvincias(filas, N)}</section>
+${serie('b:' + B.slug).length >= 3 ? `<section><h2>Evolución del precio de ${esc(N)}</h2>${grafica('b:' + B.slug, N)}</section>` : ''}
+${otras.length ? `<section><h2>Precio de otras marcas de gasolineras</h2><p class="intro">Precio medio de la gasolina 95 en cada marca. Ver la <a href="/${BASE}/marcas/">comparativa de todas las marcas</a> o las <a href="/${BASE}/low-cost/">gasolineras low cost</a>.</p>${enlaces(otras.map(x => [x.url, x.nombre, eur(x.r.f.g95.avg) + ' €']))}</section>` : ''}
+<section>${ctaGrande('toda España')}</section>
+<section><h2>Preguntas frecuentes sobre ${esc(NA)}</h2>${faq(preguntas)}</section>`;
+  paginas.push({
+    url: B.url, prioridad: 0.7, html: pagina({
+      url: B.url, title: titleT, desc, ogTitle: `Precio de la gasolina en ${NA} hoy`,
+      crumbs: [['/', 'GasolCitys'], [`/${BASE}/`, 'Precio de la gasolina hoy'], [`/${BASE}/marcas/`, 'Marcas'], [B.url, N]],
+      h1: `Precio de la gasolina en ${esc(NA)} hoy`,
+      sub: `Gasolina 95, diésel y el resto de combustibles en <b>${unaSola ? 'la única gasolinera' : `las ${miles(B.n)} gasolineras`} ${esc(N)} de España</b>: su precio frente a la media, las más baratas y el precio en cada provincia.${B.alias ? ` Incluye las que aún tienen el rótulo de ${esc(B.alias)}.` : ''}`,
+      hero: kpis(r, ES) + ctaHero('tu zona'), body,
+      ld: [ldFAQ(preguntas), ...(g ? [ldLista(`Gasolineras ${N} con la gasolina 95 más barata de España`, g.baratas.slice(0, 5), 'g95')] : [])]
+    })
+  });
+}
+
+// Índice: «precio de la gasolina por marcas», «qué marca de gasolina es más barata»
+if (MARCAS_G.length >= 3) {
+  const url = `/${BASE}/marcas/`;
+  const lista = MARCAS_G, b = lista[0], z = lista.at(-1);
+  const grandes = MARCAS.slice(0, 5).filter(B => B.r.f.g95).sort((a, c) => a.r.f.g95.avg - c.r.f.g95.avg);
+  const lcM = MARCAS.filter(B => B.lc);
+  const dLC = NOLC.f.g95.avg - LCR.f.g95.avg;
+  const pct = Math.round(LCR.n / ES.n * 100);
+  const alias = MARCAS.slice(1, 5).filter(B => B.alias).map(B => ` ${B.nombre} es la antigua ${B.alias}.`).join('');
+  const preguntas = [
+    ['¿Qué marca de gasolina es la más barata hoy?', `Con los precios oficiales del ${FECHA}, la marca con la gasolina 95 más barata de media es ${b.nombre} (${eur(b.r.f.g95.avg)} €/l), seguida de ${lista[1].nombre} (${eur(lista[1].r.f.g95.avg)} €/l) y ${lista[2].nombre} (${eur(lista[2].r.f.g95.avg)} €/l). La más cara es ${z.nombre} (${eur(z.r.f.g95.avg)} €/l).${grandes.length > 1 ? ` De las cinco marcas con más gasolineras, la más barata es ${grandes[0].nombre} (${eur(grandes[0].r.f.g95.avg)} €/l) y la más cara, ${grandes.at(-1).nombre} (${eur(grandes.at(-1).r.f.g95.avg)} €/l).` : ''}`],
+    ['¿Qué marca tiene más gasolineras en España?', `${MARCAS[0].nombre}, con ${miles(MARCAS[0].n)} gasolineras, seguida de ${yLista(MARCAS.slice(1, 5).map(B => `${B.nombre} (${miles(B.n)})`))}.${alias}`],
+    ['¿Las gasolineras low cost son más baratas?', dLC > 0.002 ? `De media, sí: hoy cobran la gasolina 95 a ${eur(LCR.f.g95.avg)} €/l, ${cts(dLC)} céntimos menos que el resto (${eur(NOLC.f.g95.avg)} €/l): ${eur2(dLC * 50)} € menos en un depósito de 50 litros. Las cadenas low cost con más gasolineras son ${yLista(lcM.slice(0, 4).map(B => B.nombre))}.` : `Hoy apenas hay diferencia: las low cost cobran la gasolina 95 a ${eur(LCR.f.g95.avg)} €/l de media y el resto, a ${eur(NOLC.f.g95.avg)} €/l.`],
+    ['¿Es mejor la gasolina de marca que la de una low cost?', FAQ_CALIDAD],
+    ['¿Por qué cambia tanto el precio dentro de una misma marca?', `Cada gasolinera pone su precio: muchas de las que llevan el rótulo de una marca son de empresarios independientes (gasolineras abanderadas), y además influyen la competencia de la zona y los impuestos. ${NOTA_ISLAS}`],
+    FAQ_FUENTE
+  ];
+  const frase = `Hoy la marca con la gasolina 95 más barata es <strong><a href="${b.url}">${esc(b.nombre)}</a></strong> (${eur(b.r.f.g95.avg)} €/l de media) y la más cara, <strong><a href="${z.url}">${esc(z.nombre)}</a></strong> (${eur(z.r.f.g95.avg)} €/l).${grandes.length > 1 ? ` De las cinco con más gasolineras, la más barata es ${esc(grandes[0].nombre)} y la más cara, ${esc(grandes.at(-1).nombre)}.` : ''}`;
+  const body = `
+<section><h2>Precio medio de cada marca hoy</h2><p class="intro">${frase} Son las ${MARCAS.length} marcas con más gasolineras y las cadenas low cost y de supermercado. Toca una marca para ver sus gasolineras más baratas y su precio en cada provincia.</p>${tablaListaMarcas(MARCAS)}<p class="intro" style="margin-top:14px">El precio medio de una marca depende también de dónde están sus gasolineras (${NOTA_ISLAS.replace(/^En/, 'en').replace(/\.$/, '')}). Para comparar las marcas de tu zona, entra en tu provincia: cada una tiene su tabla de precios por marca.</p></section>
+<section><h2>Gasolineras low cost frente al resto</h2><div class="prose"><p>En España hay <strong>${miles(LCR.n)} gasolineras low cost o de supermercado</strong> (${esc(lcM.slice(0, 6).map(B => B.nombre).join(', '))}…), el ${pct} % del total.</p><p>Hoy cobran la gasolina 95 a ${eur(LCR.f.g95.avg)} € de media, ${difTxt(-dLC)} por litro que el resto (${eur(NOLC.f.g95.avg)} €)${dLC > 0.002 ? `: ${eur2(dLC * 50)} € menos en un depósito de 50 litros` : ''}.</p></div>${comparar('las low cost', LCR, [['el resto de gasolineras', NOLC]])}<p class="intro" style="margin-top:14px"><a href="/${BASE}/low-cost/">Las gasolineras low cost más baratas de hoy</a></p></section>
+<section><h2>Las marcas con más gasolineras</h2><p class="intro">Gasolineras de cada marca con precios oficiales hoy.</p>${enlaces(MARCAS.map(B => [B.url, B.nombre, `${miles(B.n)} gasolineras`]))}</section>
+<section>${ctaGrande('toda España')}</section>
+<section><h2>Preguntas frecuentes sobre las marcas de gasolina</h2>${faq(preguntas)}</section>`;
+  paginas.push({
+    url, prioridad: 0.8, html: pagina({
+      url, title: `Precio de la gasolina por marcas hoy, ${FECHA_CORTA}`,
+      desc: ajusta(...[6, 5, 4].map(k => `Hoy ${FECHA_CORTA}: precio medio de la gasolina 95 y el diésel en ${MARCAS.slice(0, k).map(B => B.nombre).join(', ')} y ${MARCAS.length - k} marcas más. La más barata, ${b.nombre} (${eur(b.r.f.g95.avg)} €).`)),
+      crumbs: [['/', 'GasolCitys'], [`/${BASE}/`, 'Precio de la gasolina hoy'], [url, 'Marcas']],
+      h1: 'Precio de la gasolina por marcas hoy',
+      sub: `${esc(MARCAS.filter(B => !B.lc).slice(0, 5).map(B => B.nombre).join(', '))}, las low cost y las de supermercado: el precio medio de <b>${MARCAS.length} marcas</b> en sus ${miles(MARCAS.reduce((t, B) => t + B.n, 0))} gasolineras, de la más barata a la más cara.`,
+      hero: `<div class="kpis">${kpi('Marca más barata · gasolina 95', b.r.f.g95.avg, esc(b.nombre))}${kpi('Low cost · gasolina 95', LCR.f.g95.avg, `${cts(dLC)} cts ${dLC >= 0 ? 'menos' : 'más'} que el resto`)}${kpi('Resto de gasolineras · gasolina 95', NOLC.f.g95.avg, `${miles(NOLC.n)} gasolineras`)}${kpi('Marca más cara · gasolina 95', z.r.f.g95.avg, esc(z.nombre))}</div>${ctaHero('tu zona')}`,
+      body,
+      ld: [ldFAQ(preguntas), { '@type': 'ItemList', name: 'Precio de la gasolina por marcas', numberOfItems: lista.length, itemListElement: lista.map((B, i) => ({ '@type': 'ListItem', position: i + 1, name: B.nombre, url: SITE + B.url })) }]
+    })
+  });
+}
+
+// Gasolineras low cost de toda España: «gasolineras low cost», «gasolinera low cost más barata»
+if (LCR.f.g95 && LCR.f.diesel && NOLC.f.g95 && NOLC.f.diesel) {
+  const url = `/${BASE}/low-cost/`;
+  const r = LCR, g = r.f.g95, d = r.f.diesel, b = g.baratas[0], bd = d.baratas[0];
+  const lc = datosLowCost(est);
+  const dif = NOLC.f.g95.avg - g.avg, pct = Math.round(lc.low.length / ES.n * 100);
+  const marcasLc = lc.marcas.map(n => MARCA.get(claveMarca(n))?.nombre || n);
+  const cadenas = MARCAS.filter(B => B.lc && !SUPER.has(B.k)).map(B => B.nombre), supers = MARCAS.filter(B => SUPER.has(B.k)).map(B => B.nombre);
+  const filasP = provincias.map(P => { const l = P.lista.filter(s => s.lc); return { P, l, x: l.length ? resumen(l) : null, rr: resumen(P.lista.filter(s => !s.lc)) }; });
+  const topP = [...filasP].sort((a, c) => c.l.length - a.l.length).slice(0, 3);
+  const otrasN = lc.low.filter(s => !MARCA.has(claveMarca(s.marca))).length;
+  const anual = x => miles(Math.round(x * 50 * 52 / 10) * 10);
+  const v = variacion('lc', 7);
+  const txt = [
+    `Hoy, ${FECHA_LARGA}, hay <strong>${miles(lc.low.length)} gasolineras low cost o de supermercado</strong> en España, el ${pct} % de todas: ${esc(marcasLc.slice(0, 6).join(', '))}…`,
+    `Cobran de media <strong>${eur(g.avg)} € el litro de gasolina 95</strong> y <strong>${eur(d.avg)} € el de diésel</strong>: ${difTxt(-dif)} por litro de gasolina 95 que el resto de gasolineras (${eur(NOLC.f.g95.avg)} €)${dif > 0.002 ? `, o sea, <strong>${eur2(dif * 50)} € menos en un depósito de 50 litros</strong> y unos ${anual(dif)} € al año si repostas una vez por semana` : ''}.`,
+    `La gasolinera low cost más barata de España hoy es <strong>${esc(nombre(b))}</strong> en ${lugarDe(b, true)}, ${esc(sitio(b))}, a ${eur(b.p.g95)} €/l de gasolina 95.${ISLAS.has(b.prov) ? ' ' + NOTA_ISLAS : ''}`,
+    `Donde más gasolineras low cost hay es en ${yLista(topP.map(x => `<a href="${x.P.url}">${esc(x.P.name)}</a> (${miles(x.l.length)})`))}.`,
+    v ? `En la última semana, la gasolina 95 low cost ${cambio(v.g95)} y el diésel ${cambio(v.diesel)}.` : '',
+    r.h24 ? `${r.h24 === 1 ? 'Una de ellas abre' : `${miles(r.h24)} de ellas abren`} las 24 horas todos los días.` : ''
+  ].filter(Boolean);
+  const trP = [...filasP].sort((a, c) => c.l.length - a.l.length || a.P.name.localeCompare(c.P.name, 'es')).map(({ P, l, x, rr }) => {
+    const dd = x?.f.g95 && rr.f.g95 ? x.f.g95.avg - rr.f.g95.avg : null;
+    const difCelda = dd === null ? '—' : `<span class="num ${dd < -0.0005 ? 'down' : dd > 0.0005 ? 'up' : 'muted'}">${Math.abs(dd) < 0.0005 ? 'igual' : `${dd < 0 ? '−' : '+'}${cts(dd)} cts`}</span>`;
+    return `<tr data-n="${l.length}" data-g95="${x?.f.g95?.avg ?? ''}" data-dif="${dd === null ? '' : r3(dd)}"><td><a href="${P.url}">${esc(P.name)}</a></td><td class="n num">${miles(l.length)}</td><td class="n">${x?.f.g95 ? precio(x.f.g95.avg, false) + (x.f.g95.n > 1 && x.f.g95.min < x.f.g95.avg - 0.0005 ? `<small>desde ${eur(x.f.g95.min)}</small>` : '') : '—'}</td><td class="n">${difCelda}</td></tr>`;
+  }).join('');
+  const tablaP = `<div class="tbl-wrap"><table class="sortable"><thead><tr><th>Provincia</th><th class="n"><button type="button" data-k="n" data-desc="1" aria-sort="descending">Low cost</button></th><th class="n"><button type="button" data-k="g95">Gasolina 95</button></th><th class="n"><button type="button" data-k="dif">Frente al resto</button></th></tr></thead><tbody>${trP}</tbody></table></div><p class="legend"><span>Gasolineras low cost de cada provincia, su precio medio de la gasolina 95 (€/l) y la diferencia con el resto de gasolineras de la provincia.</span></p>`;
+  // las 24 horas solo si no son casi las mismas que las más baratas de arriba (la mayoría de las low cost abren 24 h)
+  const l24t = masBaratas(lc.low.filter(s => s.h24), 10), arriba = new Set([...g.baratas, ...d.baratas]);
+  const l24 = l24t.filter(s => arriba.has(s)).length <= 3 ? l24t : [], lSuper = masBaratas(lc.low.filter(s => SUPER.has(claveMarca(s.marca))), 10);
+  const preguntas = [
+    ['¿Qué es una gasolinera low cost?', `Es una gasolinera de bajo coste: suele ser de autoservicio, con poco personal y sin tienda (o con una muy pequeña), y por eso puede cobrar menos por litro. GasolCitys cuenta como low cost las cadenas de bajo coste (${cadenas.slice(0, 6).join(', ')}…) y las gasolineras de supermercado (${supers.join(', ')}).`],
+    ['¿Cuánto se ahorra en una gasolinera low cost?', dif > 0.002 ? `Hoy, de media, ${cts(dif)} céntimos por litro de gasolina 95 frente al resto de gasolineras (${eur(g.avg)} €/l frente a ${eur(NOLC.f.g95.avg)} €/l): ${eur2(dif * 50)} € en un depósito de 50 litros y unos ${anual(dif)} € al año si repostas una vez por semana. En diésel, ${difTxt(d.avg - NOLC.f.diesel.avg)} por litro.` : `Hoy apenas hay diferencia de media: ${eur(g.avg)} €/l la gasolina 95 en las low cost frente a ${eur(NOLC.f.g95.avg)} €/l en el resto. Compensa mirar gasolinera a gasolinera.`],
+    ['¿Cuál es la gasolinera low cost más barata hoy?', `Con los precios oficiales del ${FECHA}, la gasolina 95 low cost más barata está en ${nombre(b)} de ${lugarDe(b)}, ${sitio(b)}, a ${eur(b.p.g95)} €/l${bd === b ? `, que también tiene el diésel más barato (${eur(bd.p.diesel)} €/l)` : `, y el diésel, en ${nombre(bd)} de ${lugarDe(bd)}, ${sitio(bd)}, a ${eur(bd.p.diesel)} €/l`}.`],
+    ['¿Qué cadenas low cost tienen más gasolineras?', `Las que más tienen hoy son ${yLista(MARCAS.filter(B => B.lc).slice(0, 6).map(B => `${B.nombre} (${miles(B.n)})`))}.`],
+    ['¿Dónde hay más gasolineras low cost?', `En ${yLista(topP.map(x => `${x.P.name} (${miles(x.l.length)})`))}. En cada provincia puedes ver sus gasolineras low cost más baratas.`],
+    ['¿El combustible de una gasolinera low cost es peor?', `No tiene por qué. ${FAQ_CALIDAD}`],
+    FAQ_FUENTE
+  ];
+  const body = `
+<section><h2>Las gasolineras low cost más baratas de España hoy</h2><p class="intro">Las 10 con el litro más barato, con los datos oficiales del ${FECHA}.</p><div class="grid2">${ranking(r, 'g95', 2, 'gasolineras low cost')}${ranking(r, 'diesel', 2, 'gasolineras low cost')}</div>${ctaMini()}</section>
+<section><h2>Cuánto se ahorra en una gasolinera low cost</h2><div class="prose">${txt.map(p => `<p>${p}</p>`).join('')}</div>${comparar('las low cost', r, [['el resto de gasolineras', NOLC], ['la media de España', ES]])}</section>
+<section><h2>Precio de las cadenas low cost y de supermercado</h2><p class="intro">Precio medio de cada cadena en toda España. Toca una para ver sus gasolineras más baratas y su precio en cada provincia.${otrasN ? ` Además hay ${miles(otrasN)} gasolineras low cost de cadenas pequeñas o independientes.` : ''}</p>${tablaListaMarcas(MARCAS.filter(B => B.lc))}</section>
+${l24.length && lSuper.length ? `<section><h2>Low cost abiertas 24 horas y de supermercado</h2><div class="grid2">${tarjetaGrupo('Low cost abiertas 24 horas más baratas', l24, 2)}${tarjetaGrupo('Gasolineras de supermercado más baratas', lSuper, 2)}</div></section>` : lSuper.length ? `<section><h2>Gasolineras de supermercado más baratas</h2><p class="intro">${esc(yLista(supers))}: las 10 con la gasolina 95 más barata de España.</p><div style="margin-top:22px">${tarjetaGrupo('Las más baratas hoy', lSuper, 2)}</div></section>` : ''}
+<section><h2>Gasolineras low cost por provincias</h2><p class="intro">Toca una provincia para ver sus gasolineras low cost más baratas.</p>${tablaP}</section>
+${serie('lc').length >= 3 ? `<section><h2>Evolución del precio en las low cost</h2>${grafica('lc', 'las gasolineras low cost')}</section>` : ''}
+<section>${ctaGrande('toda España')}</section>
+<section><h2>Preguntas frecuentes sobre las gasolineras low cost</h2>${faq(preguntas)}</section>`;
+  paginas.push({
+    url, prioridad: 0.8, html: pagina({
+      url, title: `Gasolineras low cost hoy: gasolina 95 a ${eur(g.avg)} € de media`,
+      desc: ajusta(...[lugarDe(b), MUNI.get(b.mun).name].map(donde => `Hoy ${FECHA_CORTA} hay ${miles(lc.low.length)} gasolineras low cost en España: gasolina 95 a ${eur(g.avg)} € de media, ${dif > 0.0005 ? `${cts(dif)} cts menos que el resto` : 'como el resto'}. La más barata, ${eur(g.min)} € en ${donde}.`)),
+      ogTitle: 'Gasolineras low cost hoy en España',
+      crumbs: [['/', 'GasolCitys'], [`/${BASE}/`, 'Precio de la gasolina hoy'], [url, 'Gasolineras low cost']],
+      h1: 'Gasolineras low cost hoy en España',
+      sub: `Las <b>${miles(lc.low.length)} gasolineras low cost y de supermercado de España</b> (${esc(marcasLc.slice(0, 4).join(', '))}…): las más baratas, cuánto se ahorra y dónde hay más.`,
+      hero: kpis(r, ES) + ctaHero('tu zona'), body,
+      ld: [ldFAQ(preguntas), ldLista('Gasolineras low cost con la gasolina 95 más barata de España', g.baratas.slice(0, 5), 'g95')]
+    })
+  });
+}
+
 // Quiénes somos: quién está detrás, de dónde salen los datos y cómo se ordenan (Google lo valora en webs de precios)
 {
   const url = `/${SOBRE}`;
@@ -763,4 +1012,4 @@ if (process.env.PIN_DATOS) {
 
 await writeFile(F_ESTADO, JSON.stringify(estado));
 await writeFile(F_HIST, JSON.stringify(hist));
-console.log(`páginas: ${paginas.length} (${provincias.length} provincias, ${conPagina.length} municipios) · cambiadas ${cambiadas.length} · ${raw.Fecha}`);
+console.log(`páginas: ${paginas.length} (${provincias.length} provincias, ${conPagina.length} municipios, ${MARCAS.length} marcas) · cambiadas ${cambiadas.length} · ${raw.Fecha}`);
