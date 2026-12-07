@@ -19,15 +19,11 @@ const TOP = 3;
 const MAX_CHARS = 3900;      // Telegram admite 4096
 const MAX_ENTIDADES = 90;    // negritas + enlaces por mensaje (Telegram corta a partir de 100)
 
-// Los 7 combustibles más repostados en España (por número de gasolineras que los venden)
+// Tres combustibles de automoción de uso extendido: Gasolina 95, Gasóleo A y Gasolina 98.
 const FUELS = [
   ['Precio Gasolina 95 E5', 'Gasolina 95', '🟢'],
   ['Precio Gasoleo A', 'Diésel', '⚫'],
-  ['Precio Gasolina 98 E5', 'Gasolina 98', '🔵'],
-  ['Precio Gasoleo Premium', 'Diésel Premium', '🟤'],
-  ['Precio Gasolina 95 E5 Premium', 'Gasolina 95 Premium', '🟡'],
-  ['Precio Gases licuados del petróleo', 'GLP (autogás)', '🟠'],
-  ['Precio Diésel Renovable', 'Diésel renovable (HVO)', '🌱']
+  ['Precio Gasolina 98 E5', 'Gasolina 98', '🔵']
 ];
 
 const CCAA = {
@@ -144,7 +140,7 @@ function mensajesComunidad(idCcaa, estaciones, fecha) {
   const [hh, mi] = fecha.split(' ')[1].split(':');
   const hora = `${+hh}:${mi}`;
   const dia = new Date(Date.UTC(a, m - 1, d, 12));
-  const cabecera = `⛽ <b>Gasolineras más baratas · ${esc(CCAA[idCcaa])}</b>\n` +
+  const cabecera = `⛽ <b>Radar GasolCitys · ${esc(CCAA[idCcaa])}</b>\n` +
     `📅 ${DIAS[dia.getUTCDay()]} ${d} de ${MESES[m - 1]} · precios de las ${hora}`;
   // El fin de los grupos es que se descarguen la app: /tg/ lleva a la tienda según el móvil y lo cuenta por comunidad.
   // Sin prometer avisos con la app cerrada (en iPhone no llegan).
@@ -155,20 +151,22 @@ function mensajesComunidad(idCcaa, estaciones, fecha) {
   const pie = `📲 <b>Todas las gasolineras en el mapa y la previsión de la semana</b>, en la app gratis → ` +
     `<a href="${WEB}/tg/?c=${SLUG[idCcaa]}">Descargar GasolCitys</a>` +
     (grupo ? `\n👥 ¿Conoces a alguien que reposte en ${esc((/^(Comunidad|Región|Comunitat)/.test(CCAA[idCcaa]) ? 'la ' : /^País/.test(CCAA[idCcaa]) ? 'el ' : '') + CCAA[idCcaa])}? Reenvíale este mensaje o pásale t.me/${grupo}` : '') +
-    `\n#gasolina #diesel #Gasolina${etiqueta} #GasolinerasBaratas`;
+    `\n#RadarGasolCitys #gasolina #diesel #Gasolina${etiqueta} #GasolinerasBaratas`;
+
+  const notaFuente = `\n\n🧾 Fuente y método: <a href="https://energia.serviciosmin.gob.es/shpCarburantes/">precios oficiales del Ministerio</a>. Solo venta al público; hasta 3 por provincia y combustible. Se omiten valores más de un 20 % por debajo de la mediana provincial como control de anomalías.`;
 
   // Se agrupan provincias enteras en cada mensaje sin pasar de los límites de Telegram
   const partes = [];
   let actual = { texto: cabecera, entidades: 2 };
   for (const b of bloques) {
     const junto = actual.texto + '\n\n' + b.texto;
-    if (actual.texto !== cabecera && (visible(junto) > MAX_CHARS || actual.entidades + b.entidades > MAX_ENTIDADES)) {
-      partes.push(actual.texto);
+    if (actual.texto !== cabecera && (visible(junto + notaFuente) > MAX_CHARS || actual.entidades + b.entidades > MAX_ENTIDADES)) {
+      partes.push(actual.texto + notaFuente);
       actual = { texto: b.texto, entidades: b.entidades };
     } else actual = { texto: junto, entidades: actual.entidades + b.entidades };
   }
-  const conPie = actual.texto + '\n\n' + pie;
-  if (visible(conPie) > MAX_CHARS || actual.entidades + 10 > 100) partes.push(actual.texto, pie);
+  const conPie = actual.texto + '\n\n' + pie + notaFuente;
+  if (visible(conPie) > MAX_CHARS || actual.entidades + 10 > 100) partes.push(actual.texto + notaFuente, pie + notaFuente);
   else partes.push(conPie);
   if (partes.length > 1) partes.forEach((t, i) => { partes[i] = t + `\n\n<i>(${i + 1}/${partes.length})</i>`; });
   return partes;
