@@ -40,13 +40,16 @@ jobs:
           set --
           [ -n "$CCAA" ] && set -- "$@" --ccaa "$CCAA"
           node scripts/telegram-borrar.mjs "$@"
+      # Del Ministerio y, si no responde (desde el 09/12/2026 no contesta a GitHub), de la copia de respaldo de hoy
+      - name: Descargar precios oficiales
+        run: node scripts/oficial.mjs "$RUNNER_TEMP/oficial.json"
       - name: Publicar en los canales
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.AVISO_PRECIOS_BOT }}
           DESTINO: ${{ inputs.destino }}
           CCAA: ${{ inputs.ccaa }}
         run: |
-          set --
+          set -- --json "$RUNNER_TEMP/oficial.json"
           [ -n "$DESTINO" ] && set -- "$@" --a "$DESTINO"
           [ -n "$CCAA" ] && set -- "$@" --ccaa "$CCAA"
           node scripts/telegram-ccaa.mjs "$@"
