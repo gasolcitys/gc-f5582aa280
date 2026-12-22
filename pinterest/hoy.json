@@ -1,255 +1,255 @@
 {
- "dia": "2026-12-21",
+ "dia": "2026-12-22",
  "pines": [
   {
-   "tablero": "Gasolineras baratas en Castilla-La Mancha",
-   "tablero_id": "284149126428949332",
-   "comunidad": "Castilla-La Mancha",
-   "titulo": "Dónde repostar más barato en Toledo: gasolineras baratas",
-   "descripcion": "Gasolineras baratas en la provincia de Toledo: la gasolina 95 más barata está a 1,219 €/l en Plenergy (Avenida Boladiez (C.C. Eroski - Luz del Tajo), Sn), frente a una media de 1,434 €/l; el diésel más barato, a 1,359 €/l (media 1,629 €/l). Llenar 50 litros en la más barata ahorra 10,75 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Toledo hay hasta 0,39 €/l de diferencia. Mira las 242 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en la provincia de Toledo, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/toledo/?utm_source=pinterest&utm_medium=pin&utm_campaign=toledo&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/toledo.png"
+   "tablero": "Gasolineras baratas en Andalucía",
+   "tablero_id": "284149126428949313",
+   "comunidad": "Andalucía",
+   "titulo": "Cádiz frente al resto de España: precio de la gasolina hoy",
+   "descripcion": "La provincia de Cádiz ocupa hoy el puesto 6 de 52 en precio de la gasolina 95 (1 es la más barata): 1,414 €/l de media, 1,8 céntimos menos que la media de España (1,432 €/l). Llenar 50 litros cuesta 59,95 € en la más barata de Cádiz y 84,95 € en la más cara: 25,00 € de diferencia por depósito. Compara las 293 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: puesto de la provincia de Cádiz entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/cadiz/?utm_source=pinterest&utm_medium=pin&utm_campaign=cadiz&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/cadiz.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Cantabria",
+   "tablero_id": "284149126428949328",
+   "comunidad": "Cantabria",
+   "titulo": "¿Sube o baja la gasolina en Cantabria? Precio en los últimos 35 días",
+   "descripcion": "En Cantabria, la gasolina 95 ha bajado 19 céntimos por litro en los últimos 35 días: de 1,625 €/l de media el 17 de noviembre a 1,440 €/l hoy. Llenar 50 litros cuesta 9,25 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Cantabria está a 1,199 €/l. Mira la evolución y las 164 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en Cantabria durante los últimos 35 días.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/cantabria/?utm_source=pinterest&utm_medium=pin&utm_campaign=cantabria&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/cantabria.png"
   },
   {
    "tablero": "Gasolineras baratas en la Comunidad Valenciana",
    "tablero_id": "284149126428949340",
    "comunidad": "Comunidad Valenciana",
-   "titulo": "Llenar el depósito en Valencia: cuánto cuesta y dónde sale más barato",
-   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Valencia? 50 litros de gasolina 95 salen por 59,95 € en la gasolinera más barata, Plenergy (Carretera 237 km., Sagunto/Sagunt, Sagunto), y por 70,80 € a precio medio. Con diésel: 68,45 € frente a 78,10 €. Si llenas dos veces al mes, ahorras unos 260 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 643 gasolineras de Valencia en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Valencia con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/valencia/?utm_source=pinterest&utm_medium=pin&utm_campaign=valencia&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/valencia.png"
+   "titulo": "Castellón frente al resto de España: precio de la gasolina hoy",
+   "descripcion": "La provincia de Castellón ocupa hoy el puesto 35 de 52 en precio de la gasolina 95 (1 es la más barata): 1,440 €/l de media, 0,8 céntimos más que la media de España (1,432 €/l). Llenar 50 litros cuesta 58,95 € en la más barata de Castellón y 97,50 € en la más cara: 38,55 € de diferencia por depósito. Compara las 194 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: puesto de la provincia de Castellón entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/castellon/?utm_source=pinterest&utm_medium=pin&utm_campaign=castellon&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/castellon.png"
   },
   {
-   "tablero": "Gasolineras baratas en Castilla y León",
-   "tablero_id": "284149126428949337",
-   "comunidad": "Castilla y León",
-   "titulo": "Dónde echar gasolina 95 más barata en Valladolid: top 5",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Valladolid: 1) Ballenoil, 1,199 €/l; 2) Gasexpress, 1,199 €/l; 3) Petroprix, 1,199 €/l; 4) Espanoil, 1,199 €/l; 5) Plenergy, 1,199 €/l. La media está en 1,422 €/l: llenar 50 litros en la primera ahorra 11,15 €. Guarda el pin y compara las 152 gasolineras de Valladolid en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Valladolid, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/valladolid/?utm_source=pinterest&utm_medium=pin&utm_campaign=valladolid&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/valladolid.png"
+   "tablero": "Gasolineras baratas en Ceuta y Melilla",
+   "tablero_id": "284149126428949367",
+   "comunidad": "Ceuta y Melilla",
+   "titulo": "Top 5: gasolineras baratas en Ceuta",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en Ceuta: 1) ON365, 1,419 €/l; 2) ON365, 1,419 €/l; 3) Shell Punta Almina, 1,438 €/l; 4) Disa Puerto, 1,438 €/l; 5) Shell Catena, 1,438 €/l. La media está en 1,435 €/l: llenar 50 litros en la primera ahorra 0,80 €. Guarda el pin y compara las 10 gasolineras de Ceuta en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de Ceuta, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/ceuta/?utm_source=pinterest&utm_medium=pin&utm_campaign=ceuta&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/ceuta.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Castilla-La Mancha",
+   "tablero_id": "284149126428949332",
+   "comunidad": "Castilla-La Mancha",
+   "titulo": "Ciudad Real frente al resto de España: precio de la gasolina hoy",
+   "descripcion": "La provincia de Ciudad Real ocupa hoy el puesto 7 de 52 en precio de la gasolina 95 (1 es la más barata): 1,414 €/l de media, 1,8 céntimos menos que la media de España (1,432 €/l). Llenar 50 litros cuesta 59,95 € en la más barata de Ciudad Real y 79,35 € en la más cara: 19,40 € de diferencia por depósito. Compara las 215 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: puesto de la provincia de Ciudad Real entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/ciudad-real/?utm_source=pinterest&utm_medium=pin&utm_campaign=ciudad-real&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/ciudad-real.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Andalucía",
+   "tablero_id": "284149126428949313",
+   "comunidad": "Andalucía",
+   "titulo": "Las 5 gasolineras más baratas de Córdoba hoy",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Córdoba: 1) Ballenoil en Montoro, 1,219 €/l; 2) Energy Carburantes en Montoro, 1,239 €/l; 3) Mirasierra en Rute, 1,279 €/l; 4) Ballenoil en Lucena, 1,279 €/l; 5) F.DEL Moral en Rute, 1,279 €/l. La media está en 1,421 €/l: llenar 50 litros en la primera ahorra 10,10 €. Guarda el pin y compara las 211 gasolineras de Córdoba en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Córdoba, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/cordoba/?utm_source=pinterest&utm_medium=pin&utm_campaign=cordoba&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/cordoba.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Castilla-La Mancha",
+   "tablero_id": "284149126428949332",
+   "comunidad": "Castilla-La Mancha",
+   "titulo": "Llenar el depósito en Cuenca: cuánto cuesta y dónde sale más barato",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Cuenca? 50 litros de gasolina 95 salen por 61,95 € en la gasolinera más barata, Plenergy (Avenida Reyes Catolicos, 68), y por 72,80 € a precio medio. Con diésel: 68,95 € frente a 80,60 €. Si llenas dos veces al mes, ahorras unos 260 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 119 gasolineras de Cuenca en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Cuenca con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/cuenca/?utm_source=pinterest&utm_medium=pin&utm_campaign=cuenca&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/cuenca.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Cataluña",
+   "tablero_id": "284149126428949339",
+   "comunidad": "Cataluña",
+   "titulo": "Cuánto cuesta llenar el depósito en Girona (y cómo pagar menos)",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Girona? 50 litros de gasolina 95 salen por 59,45 € en la gasolinera más barata, Petroprix (Calle Doctor Bartrina, 10, Olot), y por 70,80 € a precio medio. Con diésel: 65,55 € frente a 78,80 €. Si llenas dos veces al mes, ahorras unos 272 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 269 gasolineras de Girona en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Girona con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/girona/?utm_source=pinterest&utm_medium=pin&utm_campaign=girona&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/girona.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Andalucía",
+   "tablero_id": "284149126428949313",
+   "comunidad": "Andalucía",
+   "titulo": "Dónde repostar más barato en Granada: gasolineras baratas",
+   "descripcion": "Gasolineras baratas en la provincia de Granada: la gasolina 95 más barata está a 1,239 €/l en Plenergy (Carretera de la Celulosa (N-323a) km. 0, Motril), frente a una media de 1,423 €/l; el diésel más barato, a 1,395 €/l (media 1,596 €/l). Llenar 50 litros en la más barata ahorra 9,20 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Granada hay hasta 0,75 €/l de diferencia. Mira las 287 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: dónde repostar más barato en la provincia de Granada, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/granada/?utm_source=pinterest&utm_medium=pin&utm_campaign=granada&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/granada.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Castilla-La Mancha",
+   "tablero_id": "284149126428949332",
+   "comunidad": "Castilla-La Mancha",
+   "titulo": "¿Sube o baja la gasolina en Guadalajara? Precio en los últimos 35 días",
+   "descripcion": "En la provincia de Guadalajara, la gasolina 95 ha bajado 16 céntimos por litro en los últimos 35 días: de 1,609 €/l de media el 17 de noviembre a 1,454 €/l hoy. Llenar 50 litros cuesta 7,75 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Guadalajara está a 1,249 €/l. Mira la evolución y las 91 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en la provincia de Guadalajara durante los últimos 35 días.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/guadalajara/?utm_source=pinterest&utm_medium=pin&utm_campaign=guadalajara&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/guadalajara.png"
   },
   {
    "tablero": "Gasolineras baratas en el País Vasco",
    "tablero_id": "284149126428949356",
    "comunidad": "País Vasco",
-   "titulo": "Llenar el depósito en Vizcaya: cuánto cuesta y dónde sale más barato",
-   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Vizcaya? 50 litros de gasolina 95 salen por 59,95 € en la gasolinera más barata, Ballenoil (Carretera N-634 km. 76,4, Berriz), y por 71,70 € a precio medio. Con diésel: 70,20 € frente a 81,05 €. Si llenas dos veces al mes, ahorras unos 282 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 131 gasolineras de Vizcaya en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Vizcaya con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/vizcaya/?utm_source=pinterest&utm_medium=pin&utm_campaign=vizcaya&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/vizcaya.png"
+   "titulo": "Dónde echar gasolina 95 más barata en Guipúzcoa: top 5",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Guipúzcoa: 1) Ballenoil en Eibar, 1,239 €/l; 2) Petroprix en Elgoibar, 1,239 €/l; 3) Petroprix en Mondragón, 1,239 €/l; 4) Ballenoil en Eibar, 1,239 €/l; 5) Eroski en Mondragón, 1,243 €/l. La media está en 1,461 €/l: llenar 50 litros en la primera ahorra 11,10 €. Guarda el pin y compara las 146 gasolineras de Guipúzcoa en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Guipúzcoa, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/guipuzcoa/?utm_source=pinterest&utm_medium=pin&utm_campaign=guipuzcoa&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/guipuzcoa.png"
   },
   {
-   "tablero": "Gasolineras baratas en Castilla y León",
-   "tablero_id": "284149126428949337",
-   "comunidad": "Castilla y León",
-   "titulo": "Top 5: gasolineras baratas en Zamora",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Zamora: 1) Beroil en Benavente, 1,299 €/l; 2) Petroprix en Benavente, 1,299 €/l; 3) Agrinza en Villalpando, 1,300 €/l; 4) Coordinacion Agraria SA en La Bóveda de Toro, 1,319 €/l; 5) Servicios Agrarios LA Union Slu en Toro, 1,319 €/l. La media está en 1,432 €/l: llenar 50 litros en la primera ahorra 6,65 €. Guarda el pin y compara las 89 gasolineras de Zamora en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Zamora, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/zamora/?utm_source=pinterest&utm_medium=pin&utm_campaign=zamora&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/zamora.png"
+   "tablero": "Gasolineras baratas en Andalucía",
+   "tablero_id": "284149126428949313",
+   "comunidad": "Andalucía",
+   "titulo": "Dónde repostar más barato en Huelva: gasolineras baratas",
+   "descripcion": "Gasolineras baratas en la provincia de Huelva: la gasolina 95 más barata está a 1,299 €/l en Sat Condado (Carretera Almonte de km. 9, Rociana del Condado), frente a una media de 1,483 €/l; el diésel más barato, a 1,393 €/l (media 1,654 €/l). Llenar 50 litros en la más barata ahorra 9,20 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Huelva hay hasta 0,30 €/l de diferencia. Mira las 141 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: dónde repostar más barato en la provincia de Huelva, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/huelva/?utm_source=pinterest&utm_medium=pin&utm_campaign=huelva&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/huelva.png"
   },
   {
    "tablero": "Gasolineras baratas en Aragón",
    "tablero_id": "284149126428949318",
    "comunidad": "Aragón",
-   "titulo": "Dónde echar gasolina 95 más barata en Zaragoza: top 5",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Zaragoza: 1) Family Energy, 1,179 €/l; 2) Plenergy, 1,179 €/l; 3) Plenergy en Ejea de los Caballeros, 1,209 €/l; 4) Ganar, S. COOP. en Caspe, 1,219 €/l; 5) Bonarea en Bujaraloz, 1,219 €/l. La media está en 1,434 €/l: llenar 50 litros en la primera ahorra 12,75 €. Guarda el pin y compara las 233 gasolineras de Zaragoza en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Zaragoza, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/zaragoza/?utm_source=pinterest&utm_medium=pin&utm_campaign=zaragoza&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/zaragoza.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Galicia",
-   "tablero_id": "284149126428949345",
-   "comunidad": "Galicia",
-   "titulo": "¿Es cara la gasolina en A Coruña? Puesto 15 de 52 provincias",
-   "descripcion": "La provincia de A Coruña ocupa hoy el puesto 15 de 52 en precio de la gasolina 95 (1 es la más barata): 1,419 €/l de media, 1,4 céntimos menos que la media de España (1,433 €/l). Llenar 50 litros cuesta 59,45 € en la más barata de A Coruña y 80,95 € en la más cara: 21,50 € de diferencia por depósito. Compara las 288 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: puesto de la provincia de A Coruña entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/a-coruna/?utm_source=pinterest&utm_medium=pin&utm_campaign=a-coruna&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/a-coruna.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en el País Vasco",
-   "tablero_id": "284149126428949356",
-   "comunidad": "País Vasco",
-   "titulo": "Álava frente al resto de España: precio de la gasolina hoy",
-   "descripcion": "La provincia de Álava ocupa hoy el puesto 40 de 52 en precio de la gasolina 95 (1 es la más barata): 1,445 €/l de media, 1,2 céntimos más que la media de España (1,433 €/l). Llenar 50 litros cuesta 64,45 € en la más barata de Álava y 78,95 € en la más cara: 14,50 € de diferencia por depósito. Compara las 72 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: puesto de la provincia de Álava entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/alava/?utm_source=pinterest&utm_medium=pin&utm_campaign=alava&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/alava.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Castilla-La Mancha",
-   "tablero_id": "284149126428949332",
-   "comunidad": "Castilla-La Mancha",
-   "titulo": "Gasolineras baratas en Albacete: dónde echar gasolina más barata",
-   "descripcion": "Gasolineras baratas en la provincia de Albacete: la gasolina 95 más barata está a 1,239 €/l en LA Remediadora (Alfredo Atienza, 149-151, Roda (La), La Roda), frente a una media de 1,441 €/l; el diésel más barato, a 1,359 €/l (media 1,635 €/l). Llenar 50 litros en la más barata ahorra 10,10 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Albacete hay hasta 0,46 €/l de diferencia. Mira las 152 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en la provincia de Albacete, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/albacete/?utm_source=pinterest&utm_medium=pin&utm_campaign=albacete&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/albacete.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en la Comunidad Valenciana",
-   "tablero_id": "284149126428949340",
-   "comunidad": "Comunidad Valenciana",
-   "titulo": "Las 5 gasolineras más baratas de Alicante hoy",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Alicante: 1) Ballenoil en Villajoyosa, 1,199 €/l; 2) Plenergy en La Nucia, 1,199 €/l; 3) Plenergy en Villajoyosa, 1,199 €/l; 4) Ballenoil en Villajoyosa, 1,199 €/l; 5) Ballenoil en La Nucia, 1,199 €/l. La media está en 1,454 €/l: llenar 50 litros en la primera ahorra 12,75 €. Guarda el pin y compara las 477 gasolineras de Alicante en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Alicante, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/alicante/?utm_source=pinterest&utm_medium=pin&utm_campaign=alicante&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/alicante.png"
+   "titulo": "Llenar el depósito en Huesca: cuánto cuesta y dónde sale más barato",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Huesca? 50 litros de gasolina 95 salen por 61,75 € en la gasolinera más barata, Bonarea (Poligono Sub 7 Bis, Antigua Nii, s/n, Fraga), y por 71,95 € a precio medio. Con diésel: 67,25 € frente a 80,00 €. Si llenas dos veces al mes, ahorras unos 245 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 121 gasolineras de Huesca en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Huesca con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/huesca/?utm_source=pinterest&utm_medium=pin&utm_campaign=huesca&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/huesca.png"
   },
   {
    "tablero": "Gasolineras baratas en Andalucía",
    "tablero_id": "284149126428949313",
    "comunidad": "Andalucía",
-   "titulo": "Cómo pagar menos gasolina en Almería",
-   "descripcion": "Gasolineras baratas en la provincia de Almería: la gasolina 95 más barata está a 1,229 €/l en Ballenoil (Calle Carretera del Campillo, 31, Adra), frente a una media de 1,416 €/l; el diésel más barato, a 1,389 €/l (media 1,605 €/l). Llenar 50 litros en la más barata ahorra 9,35 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Almería hay hasta 0,67 €/l de diferencia. Mira las 233 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en la provincia de Almería, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/almeria/?utm_source=pinterest&utm_medium=pin&utm_campaign=almeria&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/almeria.png"
+   "titulo": "Cuánto cuesta llenar el depósito en Jaén (y cómo pagar menos)",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Jaén? 50 litros de gasolina 95 salen por 64,95 € en la gasolinera más barata, Petroprix (Carretera Madrid-Cadiz km. 60, Bailén), y por 72,15 € a precio medio. Con diésel: 72,45 € frente a 82,40 €. Si llenas dos veces al mes, ahorras unos 173 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 208 gasolineras de Jaén en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Jaén con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/jaen/?utm_source=pinterest&utm_medium=pin&utm_campaign=jaen&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/jaen.png"
   },
   {
-   "tablero": "Gasolineras baratas en Asturias",
-   "tablero_id": "284149126428949321",
-   "comunidad": "Asturias",
-   "titulo": "Precio de la gasolina en Asturias: baja 18 céntimos en un mes",
-   "descripcion": "En Asturias, la gasolina 95 ha bajado 18 céntimos por litro en los últimos 35 días: de 1,677 €/l de media el 16 de noviembre a 1,494 €/l hoy. Llenar 50 litros cuesta 9,15 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Asturias está a 1,199 €/l. Mira la evolución y las 240 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en Asturias durante los últimos 35 días.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/asturias/?utm_source=pinterest&utm_medium=pin&utm_campaign=asturias&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/asturias.png"
+   "tablero": "Gasolineras baratas en La Rioja",
+   "tablero_id": "284149126428949362",
+   "comunidad": "La Rioja",
+   "titulo": "Las 5 gasolineras más baratas de La Rioja hoy",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en La Rioja: 1) Beroil en San Asensio, 1,279 €/l; 2) Alcampo en Haro, 1,279 €/l; 3) Gmoil en Logroño, 1,279 €/l; 4) Alcampo en Logroño, 1,288 €/l; 5) Plenergy en Logroño, 1,299 €/l. La media está en 1,414 €/l: llenar 50 litros en la primera ahorra 6,75 €. Guarda el pin y compara las 85 gasolineras de La Rioja en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de La Rioja, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/la-rioja/?utm_source=pinterest&utm_medium=pin&utm_campaign=la-rioja&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/la-rioja.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Canarias",
+   "tablero_id": "284149126428949326",
+   "comunidad": "Canarias",
+   "titulo": "5 trucos para ahorrar gasolina en Las Palmas",
+   "descripcion": "Trucos para ahorrar gasolina en la provincia de Las Palmas: 1) reposta en Disa Carrizal (Carlos V (Ingenio km 1), Ingenio), a 1,179 €/l, 0,18 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Las Palmas hay hasta 0,34 €/l de diferencia; 3) lleva los neumáticos a la presión correcta; 4) quita la baca y el peso que no uses; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía con 5 trucos para ahorrar gasolina en la provincia de Las Palmas: dónde repostar más barato, comparar precios, neumáticos a su presión, quita la baca y el peso extra y el semáforo de GasolCitys.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/las-palmas/?utm_source=pinterest&utm_medium=pin&utm_campaign=las-palmas&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/las-palmas.png"
   },
   {
    "tablero": "Gasolineras baratas en Castilla y León",
    "tablero_id": "284149126428949337",
    "comunidad": "Castilla y León",
-   "titulo": "Dónde repostar más barato en Ávila: gasolineras baratas",
-   "descripcion": "Gasolineras baratas en la provincia de Ávila: la gasolina 95 más barata está a 1,332 €/l en Alcampo (Calle los Maceros, Sn), frente a una media de 1,473 €/l; el diésel más barato, a 1,488 €/l (media 1,654 €/l). Llenar 50 litros en la más barata ahorra 7,05 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Ávila hay hasta 0,27 €/l de diferencia. Mira las 73 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en la provincia de Ávila, con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/avila/?utm_source=pinterest&utm_medium=pin&utm_campaign=avila&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/avila.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Extremadura",
-   "tablero_id": "284149126428949342",
-   "comunidad": "Extremadura",
-   "titulo": "Badajoz frente al resto de España: precio de la gasolina hoy",
-   "descripcion": "La provincia de Badajoz ocupa hoy el puesto 26 de 52 en precio de la gasolina 95 (1 es la más barata): 1,432 €/l de media, 0,1 céntimos menos que la media de España (1,433 €/l). Llenar 50 litros cuesta 59,95 € en la más barata de Badajoz y 89,95 € en la más cara: 30,00 € de diferencia por depósito. Compara las 284 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: puesto de la provincia de Badajoz entre las 52 provincias de España por precio de la gasolina 95, con un semáforo de más barata a más cara, y lo que cuesta llenar 50 litros aquí y en el resto de España.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/badajoz/?utm_source=pinterest&utm_medium=pin&utm_campaign=badajoz&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/badajoz.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Baleares",
-   "tablero_id": "284149126428949324",
-   "comunidad": "Baleares",
-   "titulo": "¿Sube o baja la gasolina en Baleares? Precio en los últimos 35 días",
-   "descripcion": "En Baleares, la gasolina 95 ha bajado 18 céntimos por litro en los últimos 35 días: de 1,707 €/l de media el 16 de noviembre a 1,525 €/l hoy. Llenar 50 litros cuesta 9,10 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Baleares está a 1,269 €/l. Mira la evolución y las 221 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en Baleares durante los últimos 35 días.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/baleares/?utm_source=pinterest&utm_medium=pin&utm_campaign=baleares&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/baleares.png"
+   "titulo": "Cómo ahorrar gasolina en León: 5 trucos que funcionan",
+   "descripcion": "Trucos para ahorrar gasolina en la provincia de León: 1) reposta en Ballenoil (Avenida Agustinos, 27), a 1,199 €/l, 0,23 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de León hay hasta 0,60 €/l de diferencia; 3) conduce suave y en marchas largas; 4) anticípate al tráfico y evita acelerones; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía con 5 trucos para ahorrar gasolina en la provincia de León: dónde repostar más barato, comparar precios, conduce suave, en marcha larga, anticípate al tráfico y el semáforo de GasolCitys.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/leon/?utm_source=pinterest&utm_medium=pin&utm_campaign=leon&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/leon.png"
   },
   {
    "tablero": "Gasolineras baratas en Cataluña",
    "tablero_id": "284149126428949339",
    "comunidad": "Cataluña",
-   "titulo": "Las 5 gasolineras más baratas de Barcelona hoy",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Barcelona: 1) Ballenoil en Sabadell, 1,199 €/l; 2) Plenergy en Castellar del Vallès, 1,199 €/l; 3) Ballenoil en Mataró, 1,199 €/l; 4) Ballenoil en Mataró, 1,199 €/l; 5) Ballenoil en Manresa, 1,199 €/l. La media está en 1,422 €/l: llenar 50 litros en la primera ahorra 11,15 €. Guarda el pin y compara las 783 gasolineras de Barcelona en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de la provincia de Barcelona, con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/barcelona/?utm_source=pinterest&utm_medium=pin&utm_campaign=barcelona&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/barcelona.png"
+   "titulo": "¿Sube o baja la gasolina en Lleida? Precio en los últimos 35 días",
+   "descripcion": "En la provincia de Lleida, la gasolina 95 ha bajado 15 céntimos por litro en los últimos 35 días: de 1,539 €/l de media el 17 de noviembre a 1,392 €/l hoy. Llenar 50 litros cuesta 7,35 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Lleida está a 1,215 €/l. Mira la evolución y las 180 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en la provincia de Lleida durante los últimos 35 días.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/lleida/?utm_source=pinterest&utm_medium=pin&utm_campaign=lleida&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/lleida.png"
   },
   {
    "tablero": "Gasolineras baratas en Castilla y León",
    "tablero_id": "284149126428949337",
    "comunidad": "Castilla y León",
-   "titulo": "Cuánto cuesta llenar el depósito en Burgos (y cómo pagar menos)",
-   "descripcion": "¿Cuánto cuesta llenar el depósito en la provincia de Burgos? 50 litros de gasolina 95 salen por 60,45 € en la gasolinera más barata, Alcampo (Carretera la Aguilera km. 0, Aranda de Duero), y por 71,70 € a precio medio. Con diésel: 69,45 € frente a 80,55 €. Si llenas dos veces al mes, ahorras unos 270 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 138 gasolineras de Burgos en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en la provincia de Burgos con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/burgos/?utm_source=pinterest&utm_medium=pin&utm_campaign=burgos&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/burgos.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Extremadura",
-   "tablero_id": "284149126428949342",
-   "comunidad": "Extremadura",
-   "titulo": "Precio de la gasolina en Cáceres: baja 17 céntimos en un mes",
-   "descripcion": "En la provincia de Cáceres, la gasolina 95 ha bajado 17 céntimos por litro en los últimos 35 días: de 1,622 €/l de media el 16 de noviembre a 1,450 €/l hoy. Llenar 50 litros cuesta 8,60 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Cáceres está a 1,288 €/l. Mira la evolución y las 157 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en la provincia de Cáceres durante los últimos 35 días.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/caceres/?utm_source=pinterest&utm_medium=pin&utm_campaign=caceres&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/caceres.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en la Comunidad Valenciana",
-   "tablero_id": "284149126428949340",
-   "comunidad": "Comunidad Valenciana",
-   "titulo": "5 trucos para ahorrar gasolina en Torrevieja",
-   "descripcion": "Trucos para ahorrar gasolina en Torrevieja (Alicante): 1) reposta en GM Oil Torrevieja (Calle Obenque, 1), a 1,289 €/l, 0,13 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Torrevieja hay hasta 0,26 €/l de diferencia; 3) quita la baca y el peso que no uses; 4) usa el aire acondicionado con moderación; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía con 5 trucos para ahorrar gasolina en Torrevieja (Alicante): dónde repostar más barato, comparar precios, quita la baca y el peso extra, aire acondicionado, con cabeza y el semáforo de GasolCitys.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/alicante/torrevieja/?utm_source=pinterest&utm_medium=pin&utm_campaign=alicante-torrevieja&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/alicante-torrevieja.png"
-  },
-  {
-   "tablero": "Gasolineras baratas en Andalucía",
-   "tablero_id": "284149126428949313",
-   "comunidad": "Andalucía",
-   "titulo": "Cómo pagar menos gasolina en El Puerto de Santa María",
-   "descripcion": "Gasolineras baratas en El Puerto de Santa María (Cádiz): la gasolina 95 más barata está a 1,319 €/l en GM Oil (Carrer el Palmar, 11, Puerto de Santa María (El)), frente a una media de 1,391 €/l; el diésel más barato, a 1,509 €/l (media 1,583 €/l). Llenar 50 litros en la más barata ahorra 3,60 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de El Puerto de Santa María hay hasta 0,14 €/l de diferencia. Mira las 24 gasolineras en GasolCitys. Precios oficiales…",
-   "alt": "Infografía: dónde repostar más barato en El Puerto de Santa María (Cádiz), con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/cadiz/el-puerto-de-santa-maria/?utm_source=pinterest&utm_medium=pin&utm_campaign=cadiz-el-puerto-de-santa-maria&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/cadiz-el-puerto-de-santa-maria.png"
+   "titulo": "Precio de la gasolina en León: baja 17 céntimos en un mes",
+   "descripcion": "En León capital, la gasolina 95 ha bajado 17 céntimos por litro en los últimos 35 días: de 1,538 €/l de media el 17 de noviembre a 1,365 €/l hoy. Llenar 50 litros cuesta 8,65 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de León está a 1,199 €/l. Mira la evolución y las 23 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en León capital durante los últimos 35 días.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/leon/leon/?utm_source=pinterest&utm_medium=pin&utm_campaign=leon-leon&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/leon-leon.png"
   },
   {
    "tablero": "Gasolineras baratas en Madrid",
    "tablero_id": "284149126428949346",
    "comunidad": "Madrid",
-   "titulo": "Dónde echar gasolina 95 más barata en Móstoles: top 5",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en Móstoles (Madrid): 1) Ballenoil, 1,219 €/l; 2) Ballenoil, 1,229 €/l; 3) Ballenoil, 1,229 €/l; 4) Ballenoil, 1,229 €/l; 5) Plenergy, 1,229 €/l. La media está en 1,332 €/l: llenar 50 litros en la primera ahorra 5,65 €. Guarda el pin y compara las 24 gasolineras de Móstoles en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de Móstoles (Madrid), con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/madrid/mostoles/?utm_source=pinterest&utm_medium=pin&utm_campaign=madrid-mostoles&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/madrid-mostoles.png"
+   "titulo": "Dónde echar gasolina 95 más barata en Alcobendas: top 5",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en Alcobendas (Madrid): 1) Alcampo, 1,389 €/l; 2) Petroprix, 1,389 €/l; 3) Ballenoil, 1,389 €/l; 4) Combus, 1,389 €/l; 5) Petroprix, 1,389 €/l. La media está en 1,480 €/l: llenar 50 litros en la primera ahorra 4,55 €. Guarda el pin y compara las 23 gasolineras de Alcobendas en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de Alcobendas (Madrid), con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/madrid/alcobendas/?utm_source=pinterest&utm_medium=pin&utm_campaign=madrid-alcobendas&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/madrid-alcobendas.png"
   },
   {
-   "tablero": "Gasolineras baratas en la Región de Murcia",
-   "tablero_id": "284149126428949350",
-   "comunidad": "Región de Murcia",
-   "titulo": "Dónde repostar más barato en Molina de Segura: gasolineras baratas",
-   "descripcion": "Gasolineras baratas en Molina de Segura (Murcia): la gasolina 95 más barata está a 1,285 €/l en Global Tank LA Serreta (Mª Ascensión Campillo García,), frente a una media de 1,391 €/l; el diésel más barato, a 1,423 €/l (media 1,552 €/l). Llenar 50 litros en la más barata ahorra 5,30 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Molina de Segura hay hasta 0,27 €/l de diferencia. Mira las 24 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en Molina de Segura (Murcia), con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/murcia/molina-de-segura/?utm_source=pinterest&utm_medium=pin&utm_campaign=murcia-molina-de-segura&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/murcia-molina-de-segura.png"
+   "tablero": "Gasolineras baratas en la Comunidad Valenciana",
+   "tablero_id": "284149126428949340",
+   "comunidad": "Comunidad Valenciana",
+   "titulo": "Llenar el depósito en Paterna: cuánto cuesta y dónde sale más barato",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en Paterna (Valencia)? 50 litros de gasolina 95 salen por 62,95 € en la gasolinera más barata, Ballenoil (Autovia Cv-35 km. 7,7), y por 71,35 € a precio medio. Con diésel: 69,95 € frente a 77,70 €. Si llenas dos veces al mes, ahorras unos 202 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 23 gasolineras de Paterna en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en Paterna (Valencia) con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/valencia/paterna/?utm_source=pinterest&utm_medium=pin&utm_campaign=valencia-paterna&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/valencia-paterna.png"
   },
   {
    "tablero": "Gasolineras baratas en Castilla-La Mancha",
    "tablero_id": "284149126428949332",
    "comunidad": "Castilla-La Mancha",
-   "titulo": "Cómo pagar menos gasolina en Talavera de la Reina",
-   "descripcion": "Gasolineras baratas en Talavera de la Reina (Toledo): la gasolina 95 más barata está a 1,359 €/l en U.S.TORREHIERRO (Calle Ceramica, La, 232), frente a una media de 1,446 €/l; el diésel más barato, a 1,569 €/l (media 1,664 €/l). Llenar 50 litros en la más barata ahorra 4,35 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Talavera de la Reina hay hasta 0,23 €/l de diferencia. Mira las 24 gasolineras en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: dónde repostar más barato en Talavera de la Reina (Toledo), con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/toledo/talavera-de-la-reina/?utm_source=pinterest&utm_medium=pin&utm_campaign=toledo-talavera-de-la-reina&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/toledo-talavera-de-la-reina.png"
+   "titulo": "¿Sube o baja la gasolina en Guadalajara? Precio en los últimos 35 días",
+   "descripcion": "En Guadalajara capital, la gasolina 95 ha bajado 15 céntimos por litro en los últimos 35 días: de 1,525 €/l de media el 17 de noviembre a 1,375 €/l hoy. Llenar 50 litros cuesta 7,50 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Guadalajara está a 1,249 €/l. Mira la evolución y las 22 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Gráfico de líneas con la evolución del precio medio de la gasolina 95 y el diésel en Guadalajara capital durante los últimos 35 días.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/guadalajara/guadalajara/?utm_source=pinterest&utm_medium=pin&utm_campaign=guadalajara-guadalajara&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/guadalajara-guadalajara.png"
   },
   {
-   "tablero": "Gasolineras baratas en Extremadura",
-   "tablero_id": "284149126428949342",
-   "comunidad": "Extremadura",
-   "titulo": "Dónde echar gasolina 95 más barata en Mérida: top 5",
-   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en Mérida (Badajoz): 1) Sedimacar S.L., 1,250 €/l; 2) Ballenoil, 1,279 €/l; 3) Ballenoil, 1,299 €/l; 4) Ballenoil, 1,299 €/l; 5) Ballenoil, 1,299 €/l. La media está en 1,394 €/l: llenar 50 litros en la primera ahorra 7,20 €. Guarda el pin y compara las 23 gasolineras de Mérida en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de Mérida (Badajoz), con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/badajoz/merida/?utm_source=pinterest&utm_medium=pin&utm_campaign=badajoz-merida&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/badajoz-merida.png"
+   "tablero": "Gasolineras baratas en el País Vasco",
+   "tablero_id": "284149126428949356",
+   "comunidad": "País Vasco",
+   "titulo": "Gasolineras baratas en Irun: dónde echar gasolina más barata",
+   "descripcion": "Gasolineras baratas en Irun (Guipúzcoa): la gasolina 95 más barata está a 1,259 €/l en Alcampo Irun (Parque Comercial Txingudi, Zona Araso.B. Ventas, 80), frente a una media de 1,499 €/l; el diésel más barato, a 1,409 €/l (media 1,651 €/l). Llenar 50 litros en la más barata ahorra 12,00 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Irun hay hasta 0,30 €/l de diferencia. Mira las 22 gasolineras en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: dónde repostar más barato en Irun (Guipúzcoa), con el precio de la gasolina 95 y el diésel en la gasolinera más barata y cuánto se ahorra al llenar el depósito.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/guipuzcoa/irun/?utm_source=pinterest&utm_medium=pin&utm_campaign=guipuzcoa-irun&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/guipuzcoa-irun.png"
   },
   {
-   "tablero": "Gasolineras baratas en Cataluña",
-   "tablero_id": "284149126428949339",
-   "comunidad": "Cataluña",
-   "titulo": "Cuánto cuesta llenar el depósito en Sabadell (y cómo pagar menos)",
-   "descripcion": "¿Cuánto cuesta llenar el depósito en Sabadell (Barcelona)? 50 litros de gasolina 95 salen por 59,95 € en la gasolinera más barata, Ballenoil (Tirso de Molina, 2-6, 2), y por 70,55 € a precio medio. Con diésel: 69,95 € frente a 78,15 €. Si llenas dos veces al mes, ahorras unos 254 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 23 gasolineras de Sabadell en GasolCitys. Precios oficiales del 21 de diciembre.",
-   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en Sabadell (Barcelona) con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
-   "enlace": "https://gasolcitys.com/precio-gasolina/barcelona/sabadell/?utm_source=pinterest&utm_medium=pin&utm_campaign=barcelona-sabadell&utm_content=2026-12-21",
-   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-21/barcelona-sabadell.png"
+   "tablero": "Gasolineras baratas en La Rioja",
+   "tablero_id": "284149126428949362",
+   "comunidad": "La Rioja",
+   "titulo": "Cuánto cuesta llenar el depósito en Logroño (y cómo pagar menos)",
+   "descripcion": "¿Cuánto cuesta llenar el depósito en Logroño (La Rioja)? 50 litros de gasolina 95 salen por 63,95 € en la gasolinera más barata, Gmoil (Calle Cordonera, 3), y por 69,65 € a precio medio. Con diésel: 72,45 € frente a 79,10 €. Si llenas dos veces al mes, ahorras unos 137 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 22 gasolineras de Logroño en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Infografía: cuánto cuesta llenar el depósito de gasolina 95 en Logroño (La Rioja) con 40, 50 y 60 litros, en la gasolinera más barata y a precio medio.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/la-rioja/logrono/?utm_source=pinterest&utm_medium=pin&utm_campaign=la-rioja-logrono&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/la-rioja-logrono.png"
+  },
+  {
+   "tablero": "Gasolineras baratas en Canarias",
+   "tablero_id": "284149126428949326",
+   "comunidad": "Canarias",
+   "titulo": "Top 5: gasolineras baratas en Arrecife",
+   "descripcion": "Top 5 de gasolineras con la gasolina 95 más barata en Arrecife (Las Palmas): 1) Plenergy, 1,197 €/l; 2) Plenergy, 1,197 €/l; 3) Petroprix, 1,197 €/l; 4) Shell Arrecife I, 1,267 €/l; 5) Shell Arrecife II, 1,267 €/l. La media está en 1,329 €/l: llenar 50 litros en la primera ahorra 6,60 €. Guarda el pin y compara las 22 gasolineras de Arrecife en GasolCitys. Precios oficiales del 22 de diciembre.",
+   "alt": "Ranking de las 5 gasolineras con la gasolina 95 más barata de Arrecife (Las Palmas), con su precio por litro y lo que se ahorra al llenar el depósito frente a la media.",
+   "enlace": "https://gasolcitys.com/precio-gasolina/las-palmas/arrecife/?utm_source=pinterest&utm_medium=pin&utm_campaign=las-palmas-arrecife&utm_content=2026-12-22",
+   "imagen": "https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-22/las-palmas-arrecife.png"
   }
  ]
 }
