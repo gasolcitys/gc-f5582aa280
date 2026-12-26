@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/baleares.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Baleares, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Baleares frente al resto de España: precio de la gasolina hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/baleares/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=baleares&amp;utm_content=2026-12-24</link>
+  <guid isPermaLink="false">pin-2026-12-24-baleares</guid>
+  <pubDate>Thu, 24 Dec 2026 07:16:19 GMT</pubDate>
+  <description>Baleares ocupa hoy el puesto 51 de 52 en precio de la gasolina 95 (1 es la más barata): 1,530 €/l de media, 9,4 céntimos más que la media de España (1,436 €/l). Llenar 50 litros cuesta 64,85 € en la más barata de Baleares y 87,45 € en la más cara: 22,60 € de diferencia por depósito. Compara las 220 gasolineras en GasolCitys. Precios oficiales del 24 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-24/baleares.png" length="197203" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-24/baleares.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

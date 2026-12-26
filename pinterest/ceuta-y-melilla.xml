@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/ceuta-y-melilla.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Ceuta y Melilla, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Cuánto cuesta llenar el depósito en Melilla (y cómo pagar menos)</title>
+  <link>https://gasolcitys.com/precio-gasolina/melilla/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=melilla&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-melilla</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en Melilla? 50 litros de gasolina 95 salen por 76,20 € en la gasolinera más barata, Shell (Plaza Martin de Cordoba, 17), y por 76,85 € a precio medio. Con diésel: 82,85 € frente a 83,05 €. Si llenas dos veces al mes, ahorras unos 16 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 12 gasolineras de Melilla en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/melilla.png" length="229997" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/melilla.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

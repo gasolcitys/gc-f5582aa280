@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/cataluna.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Cataluña, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Tarragona frente al resto de España: precio de la gasolina hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/tarragona/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=tarragona&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-tarragona</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>La provincia de Tarragona ocupa hoy el puesto 11 de 52 en precio de la gasolina 95 (1 es la más barata): 1,418 €/l de media, 1,8 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 61,40 € en la más barata de Tarragona y 89,95 € en la más cara: 28,55 € de diferencia por depósito. Compara las 228 gasolineras en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/tarragona.png" length="198144" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/tarragona.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

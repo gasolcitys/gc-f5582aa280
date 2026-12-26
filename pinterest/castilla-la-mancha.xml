@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/castilla-la-mancha.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Castilla-La Mancha, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Llenar el depósito en Toledo: cuánto cuesta y dónde sale más barato</title>
+  <link>https://gasolcitys.com/precio-gasolina/toledo/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=toledo&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-toledo</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en la provincia de Toledo? 50 litros de gasolina 95 salen por 61,45 € en la gasolinera más barata, Plenergy (Carretera de Aranjuez km. 2, Ontígola), y por 71,75 € a precio medio. Con diésel: 68,45 € frente a 81,10 €. Si llenas dos veces al mes, ahorras unos 247 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 241 gasolineras de Toledo en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/toledo.png" length="189236" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/toledo.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/canarias.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Canarias, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Llenar el depósito en Santa Cruz de Tenerife: cuánto cuesta y dónde sale más barato</title>
+  <link>https://gasolcitys.com/precio-gasolina/santa-cruz-de-tenerife/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=santa-cruz-de-tenerife&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-santa-cruz-de-tenerife</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en la provincia de Santa Cruz de Tenerife? 50 litros de gasolina 95 salen por 56,75 € en la gasolinera más barata, Gmoil (Calle Laura Grote de la Puerta, 2), y por 70,60 € a precio medio. Con diésel: 67,95 € frente a 79,45 €. Si llenas dos veces al mes, ahorras unos 332 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 244 gasolineras de Santa Cruz de Tenerife en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/santa-cruz-de-tenerife.png" length="239838" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/santa-cruz-de-tenerife.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

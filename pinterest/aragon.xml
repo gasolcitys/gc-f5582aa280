@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/aragon.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Aragón, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>¿Sube o baja la gasolina en Teruel? Precio en los últimos 35 días</title>
+  <link>https://gasolcitys.com/precio-gasolina/teruel/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=teruel&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-teruel</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>En la provincia de Teruel, la gasolina 95 ha bajado 11 céntimos por litro en los últimos 35 días: de 1,543 €/l de media el 21 de noviembre a 1,437 €/l hoy. Llenar 50 litros cuesta 5,30 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Teruel está a 1,240 €/l. Mira la evolución y las 70 gasolineras en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/teruel.png" length="197139" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/teruel.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

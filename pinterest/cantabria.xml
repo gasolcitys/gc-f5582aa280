@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/cantabria.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Cantabria, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>¿Sube o baja la gasolina en Cantabria? Precio en los últimos 35 días</title>
+  <link>https://gasolcitys.com/precio-gasolina/cantabria/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=cantabria&amp;utm_content=2026-12-24</link>
+  <guid isPermaLink="false">pin-2026-12-24-cantabria</guid>
+  <pubDate>Thu, 24 Dec 2026 07:16:19 GMT</pubDate>
+  <description>En Cantabria, la gasolina 95 ha bajado 16 céntimos por litro en los últimos 35 días: de 1,606 €/l de media el 19 de noviembre a 1,444 €/l hoy. Llenar 50 litros cuesta 8,10 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Cantabria está a 1,199 €/l. Mira la evolución y las 165 gasolineras en GasolCitys. Precios oficiales del 24 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-24/cantabria.png" length="161925" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-24/cantabria.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

@@ -4,6 +4,7 @@
 //
 // Uso: node scripts/build-pinterest.mjs --toca                         sale con 0 si hoy toca generar (si no, con 1)
 //      node scripts/build-pinterest.mjs <pin-datos.json> <dir-imagenes> [--forzar]
+//      node scripts/build-pinterest.mjs --feeds                        reescribe solo los feeds con lo ya generado
 // pin-datos.json lo escribe build-seo.mjs con PIN_DATOS=<ruta>. Las imágenes se suben a la rama «pinterest-img»
 // (ver .github/workflows/stats.yml) y Pinterest las copia al crear el pin.
 // Necesita @resvg/resvg-js; RESVG_DIR = carpeta donde está instalado (npm i --prefix <carpeta>).
@@ -34,7 +35,8 @@ const CCAA = {
   '18': ['Ceuta y Melilla', 'ceuta-y-melilla'], '19': ['Ceuta y Melilla', 'ceuta-y-melilla']
 };
 
-const RSS_HASTA = '2026-11-26';
+// Los feeds llevan solo pines desde este día: lo anterior ya se publicó por otra vía (Make, hasta el 15-dic-2026) o se descartó.
+const RSS_DESDE = '2026-12-26';
 // IDCCAA -> nombre exacto del tablero de Pinterest (el flujo de Pipedream busca el tablero por este nombre)
 const TABLERO = {
   '01': 'Gasolineras baratas en Andalucía', '02': 'Gasolineras baratas en Aragón', '03': 'Gasolineras baratas en Asturias',
@@ -74,6 +76,7 @@ const hoy = madrid();
 const toca = estado.dia !== hoy.dia && hoy.hora >= HORA_MIN;
 
 if (process.argv[2] === '--toca') process.exit(toca ? 0 : 1);
+if (process.argv[2] === '--feeds') { console.log(`${await escribirFeeds(estado.items, new Date().toISOString())} feeds reescritos`); process.exit(0); }
 
 const [, , fDatos, dirImg] = process.argv;
 if (!fDatos || !dirImg) { console.error('Uso: node scripts/build-pinterest.mjs <pin-datos.json> <dir-imagenes> [--forzar]'); process.exit(2); }
@@ -475,23 +478,39 @@ const items = [
   }))
 ];
 
-/* ---------- pines de hoy (los publica en Pinterest un escenario de Make con la integración oficial) ---------- */
-// Make («Pinterest GasolCitys: pines del día», 14:00 Madrid) lee gasolcitys.com/pinterest/hoy.json y crea cada pin en su tablero. El RSS de Pinterest dejó de
-// publicar a partir del 27-nov-2026 (descarta entradas sin avisar), así que los feeds se quedan congelados.
+/* ---------- pines de hoy en JSON (de reserva para publicar por API) ---------- */
+// El escenario de Make «Pinterest GasolCitys: pines del día» leía este archivo, pero está parado desde el 26-dic-2026: Pinterest
+// rechaza la conexión de Make (401 InactiveConsumer) desde el 15-dic. Si se reactiva, congelar antes los feeds: saldrían pines dobles.
 await mkdir(DIR_FEEDS, { recursive: true });
 await writeFile(new URL('hoy.json', DIR_FEEDS), JSON.stringify({
   dia: datos.dia,
   pines: items.filter(it => it.dia === datos.dia).map(it => ({ tablero: TABLERO[it.ccaa] || '', tablero_id: TABLERO_ID[TABLERO[it.ccaa]] || '', comunidad: CCAA[it.ccaa][0], titulo: it.titulo.slice(0, 100), descripcion: it.desc.slice(0, 500), alt: (it.alt || it.titulo).slice(0, 500), enlace: it.link, imagen: it.img }))
 }, null, 1));
 
-/* ---------- feeds por comunidad (congelados: solo las entradas que ya publicó Pinterest) ---------- */
+const nFeeds = await escribirFeeds(items, ahoraISO);
+
+estado.inicio = inicio;
+estado.dia = datos.dia;
+estado.ip0 = ip0;
+estado.im0 = im0;
+estado.ip = provs.length ? (ip0 + Math.min(ritmo.prov, provs.length)) % provs.length : 0;
+estado.im = munis.length ? (im0 + ritmo.mun) % munis.length : 0;
+estado.items = items;
+await writeFile(F_ESTADO, JSON.stringify(estado, null, 1));
+console.log(`Pinterest ${datos.dia}: ${nuevos.length} pines (${nuevos.filter(n => n.x.tipo !== 'municipio').length} provincias + ${nuevos.filter(n => n.x.tipo === 'municipio').length} municipios) · ${nFeeds} feeds · ${items.length} entradas en total`);
+
+/* ---------- feeds por comunidad: Pinterest los lee a diario y publica las entradas nuevas en su tablero ---------- */
+async function escribirFeeds(items, ahoraISO) {
 await mkdir(DIR_FEEDS, { recursive: true });
 const feeds = new Map();
 for (const [id, [nombre, slugF]] of Object.entries(CCAA)) if (!feeds.has(slugF)) feeds.set(slugF, { nombre, ids: [] });
 for (const [id, [, slugF]] of Object.entries(CCAA)) feeds.get(slugF).ids.push(id);
 const rfc822 = iso => new Date(iso).toUTCString();
 for (const [slugF, { nombre, ids }] of feeds) {
-  const suyos = items.filter(it => it.dia <= RSS_HASTA && ids.includes(it.ccaa)).sort((a, b) => b.fecha.localeCompare(a.fecha) || a.guid.localeCompare(b.guid));
+  const todos = items.filter(it => ids.includes(it.ccaa)).sort((a, b) => b.fecha.localeCompare(a.fecha) || a.guid.localeCompare(b.guid));
+  const recientes = todos.filter(it => it.dia >= RSS_DESDE);
+  // si aún no le ha tocado ninguno, el último generado: así el feed nunca está vacío
+  const suyos = recientes.length ? recientes : todos.slice(0, 1);
   await writeFile(new URL(`${slugF}.xml`, DIR_FEEDS), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
 <channel>
@@ -514,13 +533,5 @@ ${suyos.map(it => `<item>
 </rss>
 `);
 }
-
-estado.inicio = inicio;
-estado.dia = datos.dia;
-estado.ip0 = ip0;
-estado.im0 = im0;
-estado.ip = provs.length ? (ip0 + Math.min(ritmo.prov, provs.length)) % provs.length : 0;
-estado.im = munis.length ? (im0 + ritmo.mun) % munis.length : 0;
-estado.items = items;
-await writeFile(F_ESTADO, JSON.stringify(estado, null, 1));
-console.log(`Pinterest ${datos.dia}: ${nuevos.length} pines (${nuevos.filter(n => n.x.tipo !== 'municipio').length} provincias + ${nuevos.filter(n => n.x.tipo === 'municipio').length} municipios) · ${feeds.size} feeds · ${items.length} entradas en total`);
+return feeds.size;
+}

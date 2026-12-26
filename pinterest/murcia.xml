@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/murcia.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Región de Murcia, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>Murcia frente al resto de España: precio de la gasolina hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/murcia/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=murcia&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-murcia</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>Murcia ocupa hoy el puesto 6 de 52 en precio de la gasolina 95 (1 es la más barata): 1,413 €/l de media, 2,3 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 61,95 € en la más barata de Murcia y 95,95 € en la más cara: 34,00 € de diferencia por depósito. Compara las 465 gasolineras en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/murcia.png" length="162610" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/murcia.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

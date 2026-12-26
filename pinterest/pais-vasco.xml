@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/pais-vasco.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de País Vasco, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>5 trucos para ahorrar gasolina en Vizcaya</title>
+  <link>https://gasolcitys.com/precio-gasolina/vizcaya/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=vizcaya&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-vizcaya</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>Trucos para ahorrar gasolina en la provincia de Vizcaya: 1) reposta en Alcampo (Carretera Elorrio km. s/n, Durango), a 1,219 €/l, 0,22 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Vizcaya hay hasta 0,38 €/l de diferencia; 3) conduce suave y en marchas largas; 4) anticípate al tráfico y evita acelerones; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/vizcaya.png" length="200149" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/vizcaya.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

@@ -6,7 +6,15 @@
 <atom:link href="https://gasolcitys.com/pinterest/la-rioja.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de La Rioja, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>¿Sube o baja la gasolina en La Rioja? Precio en los últimos 35 días</title>
+  <link>https://gasolcitys.com/precio-gasolina/la-rioja/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=la-rioja&amp;utm_content=2026-12-25</link>
+  <guid isPermaLink="false">pin-2026-12-25-la-rioja</guid>
+  <pubDate>Fri, 25 Dec 2026 07:16:13 GMT</pubDate>
+  <description>En La Rioja, la gasolina 95 ha bajado 13 céntimos por litro en los últimos 35 días: de 1,543 €/l de media el 20 de noviembre a 1,417 €/l hoy. Llenar 50 litros cuesta 6,30 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de La Rioja está a 1,279 €/l. Mira la evolución y las 85 gasolineras en GasolCitys. Precios oficiales del 25 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-25/la-rioja.png" length="190300" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-25/la-rioja.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

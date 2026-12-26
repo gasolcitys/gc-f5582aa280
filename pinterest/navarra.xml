@@ -6,7 +6,24 @@
 <atom:link href="https://gasolcitys.com/pinterest/navarra.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Navarra, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>5 trucos para ahorrar gasolina en Navarra</title>
+  <link>https://gasolcitys.com/precio-gasolina/navarra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=navarra&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-navarra</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>Trucos para ahorrar gasolina en Navarra: 1) reposta en Petroprix (Calle Canal de Tauste, 290, Tudela), a 1,219 €/l, 0,17 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Navarra hay hasta 0,46 €/l de diferencia; 3) quita la baca y el peso que no uses; 4) usa el aire acondicionado con moderación; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/navarra.png" length="198046" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/navarra.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
+<item>
+  <title>Cómo pagar menos gasolina en Tudela</title>
+  <link>https://gasolcitys.com/precio-gasolina/navarra/tudela/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=navarra-tudela&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-navarra-tudela</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>Gasolineras baratas en Tudela (Navarra): la gasolina 95 más barata está a 1,219 €/l en Petroprix (Calle Canal de Tauste, 290), frente a una media de 1,306 €/l; el diésel más barato, a 1,329 €/l (media 1,436 €/l). Llenar 50 litros en la más barata ahorra 4,35 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Tudela hay hasta 0,27 €/l de diferencia. Mira las 17 gasolineras en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/navarra-tudela.png" length="225628" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/navarra-tudela.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>

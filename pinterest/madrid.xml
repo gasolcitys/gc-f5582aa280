@@ -6,7 +6,24 @@
 <atom:link href="https://gasolcitys.com/pinterest/madrid.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Madrid, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 07:16:14 GMT</lastBuildDate>
-
+<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<item>
+  <title>5 trucos para ahorrar gasolina en Pinto</title>
+  <link>https://gasolcitys.com/precio-gasolina/madrid/pinto/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=madrid-pinto&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-madrid-pinto</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>Trucos para ahorrar gasolina en Pinto (Madrid): 1) reposta en Ballenoil (Carretera M-841 km. 1), a 1,289 €/l, 0,18 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Pinto hay hasta 0,29 €/l de diferencia; 3) lleva los neumáticos a la presión correcta; 4) quita la baca y el peso que no uses; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/madrid-pinto.png" length="235596" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/madrid-pinto.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
+<item>
+  <title>Llenar el depósito en San Sebastián de los Reyes: cuánto cuesta y dónde sale más barato</title>
+  <link>https://gasolcitys.com/precio-gasolina/madrid/san-sebastian-de-los-reyes/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=madrid-san-sebastian-de-los-reyes&amp;utm_content=2026-12-26</link>
+  <guid isPermaLink="false">pin-2026-12-26-madrid-san-sebastian-de-los-reyes</guid>
+  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en San Sebastián de los Reyes (Madrid)? 50 litros de gasolina 95 salen por 69,45 € en la gasolinera más barata, Ballenoil (Avenida Pirineos (De Los), 21), y por 73,40 € a precio medio. Con diésel: 77,45 € frente a 81,65 €. Si llenas dos veces al mes, ahorras unos 95 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 17 gasolineras de San Sebastián de los Reyes en GasolCitys. Precios oficiales del 26 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/madrid-san-sebastian-de-los-reyes.png" length="251067" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/madrid-san-sebastian-de-los-reyes.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 </channel>
 </rss>
