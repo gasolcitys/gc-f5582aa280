@@ -6,7 +6,25 @@
 <atom:link href="https://gasolcitys.com/pinterest/cataluna.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Cataluña, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 07:16:16 GMT</lastBuildDate>
+<item>
+  <title>Barcelona frente al resto de España: precio de la gasolina hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/barcelona/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=barcelona&amp;utm_content=2026-12-27</link>
+  <guid isPermaLink="false">pin-2026-12-27-barcelona</guid>
+  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
+  <description>La provincia de Barcelona ocupa hoy el puesto 22 de 52 en precio de la gasolina 95 (1 es la más barata): 1,431 €/l de media, 0,5 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 59,95 € en la más barata de Barcelona y 101,00 € en la más cara: 41,05 € de diferencia por depósito. Compara las 784 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/barcelona.png" length="198231" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/barcelona.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
+<item>
+  <title>Llenar el depósito en Manresa: cuánto cuesta y dónde sale más barato</title>
+  <link>https://gasolcitys.com/precio-gasolina/barcelona/manresa/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=barcelona-manresa&amp;utm_content=2026-12-27</link>
+  <guid isPermaLink="false">pin-2026-12-27-barcelona-manresa</guid>
+  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en Manresa (Barcelona)? 50 litros de gasolina 95 salen por 60,95 € en la gasolinera más barata, Ballenoil (Carretera C-55 km. 24,9), y por 69,25 € a precio medio. Con diésel: 67,05 € frente a 74,75 €. Si llenas dos veces al mes, ahorras unos 199 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 16 gasolineras de Manresa en GasolCitys. Precios oficiales del 27 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/barcelona-manresa.png" length="193308" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/barcelona-manresa.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Tarragona frente al resto de España: precio de la gasolina hoy</title>
   <link>https://gasolcitys.com/precio-gasolina/tarragona/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=tarragona&amp;utm_content=2026-12-26</link>

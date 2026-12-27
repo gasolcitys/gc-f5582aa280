@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/aragon.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Aragón, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Sat, 26 Dec 2026 15:28:34 GMT</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 07:16:16 GMT</lastBuildDate>
+<item>
+  <title>Zaragoza frente al resto de España: precio de la gasolina hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/zaragoza/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=zaragoza&amp;utm_content=2026-12-27</link>
+  <guid isPermaLink="false">pin-2026-12-27-zaragoza</guid>
+  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
+  <description>La provincia de Zaragoza ocupa hoy el puesto 27 de 52 en precio de la gasolina 95 (1 es la más barata): 1,435 €/l de media, 0,1 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 60,45 € en la más barata de Zaragoza y 93,45 € en la más cara: 33,00 € de diferencia por depósito. Compara las 235 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/zaragoza.png" length="198359" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/zaragoza.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>¿Sube o baja la gasolina en Teruel? Precio en los últimos 35 días</title>
   <link>https://gasolcitys.com/precio-gasolina/teruel/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=teruel&amp;utm_content=2026-12-26</link>
