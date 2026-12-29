@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/andalucia.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Andalucía, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Mon, 28 Dec 2026 07:04:58 GMT</lastBuildDate>
+<lastBuildDate>Tue, 29 Dec 2026 07:16:18 GMT</lastBuildDate>
+<item>
+  <title>Top 5: gasolineras baratas en Sevilla</title>
+  <link>https://gasolcitys.com/precio-gasolina/sevilla/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=sevilla&amp;utm_content=2026-12-29</link>
+  <guid isPermaLink="false">pin-2026-12-29-sevilla</guid>
+  <pubDate>Tue, 29 Dec 2026 07:16:18 GMT</pubDate>
+  <description>Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Sevilla: 1) Pertroprix, 1,189 €/l; 2) Masfuel en La Rinconada, 1,218 €/l; 3) Moove, 1,218 €/l; 4) Ballenoil, 1,218 €/l; 5) Moove en Alcalá del Río, 1,218 €/l. La media está en 1,447 €/l: llenar 50 litros en la primera ahorra 12,90 €. Guarda el pin y compara las 438 gasolineras de Sevilla en GasolCitys. Precios oficiales del 29 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/sevilla.png" length="246855" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/sevilla.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>¿Es cara la gasolina en Córdoba? Puesto 14 de 52 provincias</title>
   <link>https://gasolcitys.com/precio-gasolina/cordoba/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=cordoba&amp;utm_content=2026-12-28</link>
