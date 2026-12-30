@@ -6,7 +6,25 @@
 <atom:link href="https://gasolcitys.com/pinterest/comunidad-valenciana.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Comunidad Valenciana, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Tue, 29 Dec 2026 07:16:18 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<item>
+  <title>Dónde repostar más barato en Alicante: gasolineras baratas</title>
+  <link>https://gasolcitys.com/precio-gasolina/alicante/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=alicante&amp;utm_content=2026-12-30</link>
+  <guid isPermaLink="false">pin-2026-12-30-alicante</guid>
+  <pubDate>Wed, 30 Dec 2026 07:16:16 GMT</pubDate>
+  <description>Gasolineras baratas en la provincia de Alicante: la gasolina 95 más barata está a 1,229 €/l en Plenergy (Avenida Marina Baixa, 112, Nucia (La), La Nucia), frente a una media de 1,462 €/l; el diésel más barato, a 1,379 €/l (media 1,589 €/l). Llenar 50 litros en la más barata ahorra 11,65 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Alicante hay hasta 0,37 €/l de diferencia. Mira las 475 gasolineras en GasolCitys. Precios oficiales del 30 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/alicante.png" length="189619" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/alicante.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
+<item>
+  <title>Llenar el depósito en Castellón: cuánto cuesta y dónde sale más barato</title>
+  <link>https://gasolcitys.com/precio-gasolina/castellon/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=castellon&amp;utm_content=2026-12-30</link>
+  <guid isPermaLink="false">pin-2026-12-30-castellon</guid>
+  <pubDate>Wed, 30 Dec 2026 07:16:16 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en la provincia de Castellón? 50 litros de gasolina 95 salen por 58,95 € en la gasolinera más barata, Family Energy (Carretera N-340 km. 1053, Vinaròs), y por 72,55 € a precio medio. Con diésel: 65,25 € frente a 78,70 €. Si llenas dos veces al mes, ahorras unos 326 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 193 gasolineras de Castellón en GasolCitys. Precios oficiales del 30 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/castellon.png" length="195983" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/castellon.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Precio de la gasolina en Onda: baja 4 céntimos en un mes</title>
   <link>https://gasolcitys.com/precio-gasolina/castellon/onda/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=castellon-onda&amp;utm_content=2026-12-29</link>
@@ -69,15 +87,6 @@
   <description>En Torrent (Valencia), la gasolina 95 ha bajado 13 céntimos por litro en los últimos 35 días: de 1,547 €/l de media el 22 de noviembre a 1,416 €/l hoy. Llenar 50 litros cuesta 6,55 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Torrent está a 1,259 €/l. Mira la evolución y las 17 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/valencia-torrent.png" length="200406" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/valencia-torrent.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>5 trucos para ahorrar gasolina en Valencia</title>
-  <link>https://gasolcitys.com/precio-gasolina/valencia/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=valencia&amp;utm_content=2026-12-26</link>
-  <guid isPermaLink="false">pin-2026-12-26-valencia</guid>
-  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
-  <description>Trucos para ahorrar gasolina en la provincia de Valencia: 1) reposta en Plenergy (Carretera N-Iiia km km. 186, Requena), a 1,199 €/l, 0,22 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Valencia hay hasta 0,54 €/l de diferencia; 3) usa el aire acondicionado con moderación; 4) conduce suave y en marchas largas; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 26 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/valencia.png" length="243608" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/valencia.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>

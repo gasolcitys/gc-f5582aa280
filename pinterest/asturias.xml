@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/asturias.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Asturias, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Tue, 29 Dec 2026 07:16:18 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<item>
+  <title>Cuánto cuesta llenar el depósito en Asturias (y cómo pagar menos)</title>
+  <link>https://gasolcitys.com/precio-gasolina/asturias/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=asturias&amp;utm_content=2026-12-30</link>
+  <guid isPermaLink="false">pin-2026-12-30-asturias</guid>
+  <pubDate>Wed, 30 Dec 2026 07:16:16 GMT</pubDate>
+  <description>¿Cuánto cuesta llenar el depósito en Asturias? 50 litros de gasolina 95 salen por 64,95 € en la gasolinera más barata, Beroil (Poligono Curiscada Industrial, 1, Tineo), y por 74,95 € a precio medio. Con diésel: 74,95 € frente a 83,40 €. Si llenas dos veces al mes, ahorras unos 240 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 238 gasolineras de Asturias en GasolCitys. Precios oficiales del 30 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/asturias.png" length="193199" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/asturias.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Llenar el depósito en Avilés: cuánto cuesta y dónde sale más barato</title>
   <link>https://gasolcitys.com/precio-gasolina/asturias/aviles/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=asturias-aviles&amp;utm_content=2026-12-28</link>

@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/galicia.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Galicia, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Tue, 29 Dec 2026 07:16:18 GMT</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<item>
+  <title>Cómo ahorrar gasolina en A Coruña: 5 trucos que funcionan</title>
+  <link>https://gasolcitys.com/precio-gasolina/a-coruna/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=a-coruna&amp;utm_content=2026-12-30</link>
+  <guid isPermaLink="false">pin-2026-12-30-a-coruna</guid>
+  <pubDate>Wed, 30 Dec 2026 07:16:16 GMT</pubDate>
+  <description>Trucos para ahorrar gasolina en la provincia de A Coruña: 1) reposta en Tns Motor (Poligono Calle C, 21, Culleredo), a 1,189 €/l, 0,24 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de A Coruña hay hasta 0,37 €/l de diferencia; 3) anticípate al tráfico y evita acelerones; 4) lleva los neumáticos a la presión correcta; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 30 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/a-coruna.png" length="197821" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/a-coruna.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Cómo pagar menos gasolina en Ourense</title>
   <link>https://gasolcitys.com/precio-gasolina/ourense/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=ourense&amp;utm_content=2026-12-29</link>
@@ -51,24 +60,6 @@
   <description>¿Cuánto cuesta llenar el depósito en la provincia de A Coruña? 50 litros de gasolina 95 salen por 59,45 € en la gasolinera más barata, Tns Motor (Poligono Calle C, 21, Culleredo), y por 71,20 € a precio medio. Con diésel: 68,45 € frente a 80,50 €. Si llenas dos veces al mes, ahorras unos 282 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 288 gasolineras de A Coruña en GasolCitys. Precios oficiales del 27 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/a-coruna.png" length="229863" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/a-coruna.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Ourense frente al resto de España: precio de la gasolina hoy</title>
-  <link>https://gasolcitys.com/precio-gasolina/ourense/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=ourense&amp;utm_content=2026-12-26</link>
-  <guid isPermaLink="false">pin-2026-12-26-ourense</guid>
-  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
-  <description>La provincia de Ourense ocupa hoy el puesto 23 de 52 en precio de la gasolina 95 (1 es la más barata): 1,434 €/l de media, 0,2 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 61,45 € en la más barata de Ourense y 77,95 € en la más cara: 16,50 € de diferencia por depósito. Compara las 90 gasolineras en GasolCitys. Precios oficiales del 26 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/ourense.png" length="197703" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/ourense.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Gasolineras baratas en Pontevedra: dónde echar gasolina más barata</title>
-  <link>https://gasolcitys.com/precio-gasolina/pontevedra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pontevedra&amp;utm_content=2026-12-26</link>
-  <guid isPermaLink="false">pin-2026-12-26-pontevedra</guid>
-  <pubDate>Sat, 26 Dec 2026 07:16:14 GMT</pubDate>
-  <description>Gasolineras baratas en la provincia de Pontevedra: la gasolina 95 más barata está a 1,259 €/l en Supeco (Calle Primero de Mayo, S/N, s/n, Vilagarcía de Arousa), frente a una media de 1,434 €/l; el diésel más barato, a 1,409 €/l (media 1,621 €/l). Llenar 50 litros en la más barata ahorra 8,75 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Pontevedra hay hasta 0,32 €/l de diferencia. Mira las 228 gasolineras en GasolCitys. Precios oficiales del 26 de…</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/pontevedra.png" length="238360" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-26/pontevedra.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>
