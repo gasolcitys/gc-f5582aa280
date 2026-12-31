@@ -6,7 +6,7 @@
 <atom:link href="https://gasolcitys.com/pinterest/asturias.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Asturias, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
 <item>
   <title>Cuánto cuesta llenar el depósito en Asturias (y cómo pagar menos)</title>
   <link>https://gasolcitys.com/precio-gasolina/asturias/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=asturias&amp;utm_content=2026-12-30</link>
@@ -24,15 +24,6 @@
   <description>¿Cuánto cuesta llenar el depósito en Avilés (Asturias)? 50 litros de gasolina 95 salen por 66,45 € en la gasolinera más barata, Zepxa Eco (Calle Buenavista, 63), y por 71,10 € a precio medio. Con diésel: 76,45 € frente a 80,80 €. Si llenas dos veces al mes, ahorras unos 112 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 15 gasolineras de Avilés en GasolCitys. Precios oficiales del 28 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/asturias-aviles.png" length="226935" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/asturias-aviles.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Cómo pagar menos gasolina en Asturias</title>
-  <link>https://gasolcitys.com/precio-gasolina/asturias/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=asturias&amp;utm_content=2026-12-27</link>
-  <guid isPermaLink="false">pin-2026-12-27-asturias</guid>
-  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
-  <description>Gasolineras baratas en Asturias: la gasolina 95 más barata está a 1,299 €/l en Beroil (Poligono Curiscada Industrial, 1, Tineo), frente a una media de 1,495 €/l; el diésel más barato, a 1,469 €/l (media 1,671 €/l). Llenar 50 litros en la más barata ahorra 9,80 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Asturias hay hasta 0,36 €/l de diferencia. Mira las 240 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/asturias.png" length="224373" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/asturias.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>

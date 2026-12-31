@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/aragon.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Aragón, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
+<item>
+  <title>¿Sube o baja la gasolina en Huesca? Precio en los últimos 35 días</title>
+  <link>https://gasolcitys.com/precio-gasolina/huesca/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=huesca&amp;utm_content=2026-12-31</link>
+  <guid isPermaLink="false">pin-2026-12-31-huesca</guid>
+  <pubDate>Thu, 31 Dec 2026 07:16:33 GMT</pubDate>
+  <description>En la provincia de Huesca, la gasolina 95 ha bajado 5 céntimos por litro en los últimos 35 días: de 1,504 €/l de media el 26 de noviembre a 1,456 €/l hoy. Llenar 50 litros cuesta 2,40 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Huesca está a 1,257 €/l. Mira la evolución y las 119 gasolineras en GasolCitys. Precios oficiales del 31 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/huesca.png" length="199049" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/huesca.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Teruel frente al resto de España: precio de la gasolina hoy</title>
   <link>https://gasolcitys.com/precio-gasolina/teruel/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=teruel&amp;utm_content=2026-12-29</link>
@@ -42,15 +51,6 @@
   <description>Gasolineras baratas en Huesca capital: la gasolina 95 más barata está a 1,239 €/l en Bonarea (Calle Ballobar, 11), frente a una media de 1,420 €/l; el diésel más barato, a 1,350 €/l (media 1,571 €/l). Llenar 50 litros en la más barata ahorra 9,05 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Huesca hay hasta 0,26 €/l de diferencia. Mira las 16 gasolineras en GasolCitys. Precios oficiales del 28 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/huesca-huesca.png" length="227338" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/huesca-huesca.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Zaragoza frente al resto de España: precio de la gasolina hoy</title>
-  <link>https://gasolcitys.com/precio-gasolina/zaragoza/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=zaragoza&amp;utm_content=2026-12-27</link>
-  <guid isPermaLink="false">pin-2026-12-27-zaragoza</guid>
-  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
-  <description>La provincia de Zaragoza ocupa hoy el puesto 27 de 52 en precio de la gasolina 95 (1 es la más barata): 1,435 €/l de media, 0,1 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 60,45 € en la más barata de Zaragoza y 93,45 € en la más cara: 33,00 € de diferencia por depósito. Compara las 235 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/zaragoza.png" length="198359" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/zaragoza.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>

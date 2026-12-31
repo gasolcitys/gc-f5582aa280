@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/ceuta-y-melilla.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Ceuta y Melilla, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
+<item>
+  <title>Cómo ahorrar gasolina en Melilla: 5 trucos que funcionan</title>
+  <link>https://gasolcitys.com/precio-gasolina/melilla/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=melilla&amp;utm_content=2026-12-31</link>
+  <guid isPermaLink="false">pin-2026-12-31-melilla</guid>
+  <pubDate>Thu, 31 Dec 2026 07:16:33 GMT</pubDate>
+  <description>Trucos para ahorrar gasolina en Melilla: 1) reposta en Shell (Plaza Martin de Cordoba, 17), a 1,524 €/l, 0,01 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Melilla hay hasta 0,03 €/l de diferencia; 3) usa el aire acondicionado con moderación; 4) conduce suave y en marchas largas; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 31 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/melilla.png" length="228786" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/melilla.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>¿Es cara la gasolina en Ceuta? Puesto 8 de 52 provincias</title>
   <link>https://gasolcitys.com/precio-gasolina/ceuta/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=ceuta&amp;utm_content=2026-12-30</link>
@@ -24,15 +33,6 @@
   <description>¿Cuánto cuesta llenar el depósito en Melilla? 50 litros de gasolina 95 salen por 76,20 € en la gasolinera más barata, Shell (Plaza Martin de Cordoba, 17), y por 76,85 € a precio medio. Con diésel: 82,85 € frente a 83,05 €. Si llenas dos veces al mes, ahorras unos 16 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 12 gasolineras de Melilla en GasolCitys. Precios oficiales del 28 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/melilla.png" length="230020" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/melilla.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Precio de la gasolina en Ceuta: baja 12 céntimos en un mes</title>
-  <link>https://gasolcitys.com/precio-gasolina/ceuta/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=ceuta&amp;utm_content=2026-12-27</link>
-  <guid isPermaLink="false">pin-2026-12-27-ceuta</guid>
-  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
-  <description>En Ceuta, la gasolina 95 ha bajado 12 céntimos por litro en los últimos 35 días: de 1,545 €/l de media el 22 de noviembre a 1,430 €/l hoy. Llenar 50 litros cuesta 5,75 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Ceuta está a 1,399 €/l. Mira la evolución y las 10 gasolineras en GasolCitys. Precios oficiales del 27 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/ceuta.png" length="187618" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/ceuta.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>

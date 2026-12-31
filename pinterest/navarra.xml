@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/navarra.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Navarra, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
+<item>
+  <title>Las 5 gasolineras más baratas de Navarra hoy</title>
+  <link>https://gasolcitys.com/precio-gasolina/navarra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=navarra&amp;utm_content=2026-12-31</link>
+  <guid isPermaLink="false">pin-2026-12-31-navarra</guid>
+  <pubDate>Thu, 31 Dec 2026 07:16:33 GMT</pubDate>
+  <description>Top 5 de gasolineras con la gasolina 95 más barata en Navarra: 1) GM Oil en Tudela, 1,239 €/l; 2) Plenergy en Pamplona, 1,245 €/l; 3) Petroprix en Tudela, 1,245 €/l; 4) Bonarea en Tudela, 1,245 €/l; 5) Plenergy en Tudela, 1,245 €/l. La media está en 1,403 €/l: llenar 50 litros en la primera ahorra 8,20 €. Guarda el pin y compara las 241 gasolineras de Navarra en GasolCitys. Precios oficiales del 31 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/navarra.png" length="260162" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/navarra.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Las 5 gasolineras más baratas de Navarra hoy</title>
   <link>https://gasolcitys.com/precio-gasolina/navarra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=navarra&amp;utm_content=2026-12-29</link>

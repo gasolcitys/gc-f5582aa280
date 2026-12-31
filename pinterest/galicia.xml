@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/galicia.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Galicia, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Wed, 30 Dec 2026 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
+<item>
+  <title>¿Sube o baja la gasolina en Lugo? Precio en los últimos 35 días</title>
+  <link>https://gasolcitys.com/precio-gasolina/lugo/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=lugo&amp;utm_content=2026-12-31</link>
+  <guid isPermaLink="false">pin-2026-12-31-lugo</guid>
+  <pubDate>Thu, 31 Dec 2026 07:16:33 GMT</pubDate>
+  <description>En la provincia de Lugo, la gasolina 95 ha bajado 7 céntimos por litro en los últimos 35 días: de 1,533 €/l de media el 26 de noviembre a 1,463 €/l hoy. Llenar 50 litros cuesta 3,50 € menos que hace un mes. Consejo: compara siempre antes de repostar; hoy la más barata de Lugo está a 1,299 €/l. Mira la evolución y las 128 gasolineras en GasolCitys. Precios oficiales del 31 de diciembre.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/lugo.png" length="196163" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/lugo.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Cómo ahorrar gasolina en A Coruña: 5 trucos que funcionan</title>
   <link>https://gasolcitys.com/precio-gasolina/a-coruna/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=a-coruna&amp;utm_content=2026-12-30</link>
@@ -51,15 +60,6 @@
   <description>Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Lugo: 1) Petrocash Truck Guitiriz en Guitiriz, 1,299 €/l; 2) Cando en Castro de Rei, 1,337 €/l; 3) Petrocash Fontefria en Begonte, 1,339 €/l; 4) Plenergy en Vilalba, 1,339 €/l; 5) Petrocash Cospeito en Cospeito, 1,339 €/l. La media está en 1,453 €/l: llenar 50 litros en la primera ahorra 7,70 €. Guarda el pin y compara las 127 gasolineras de Lugo en GasolCitys. Precios oficiales del 28 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/lugo.png" length="221878" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/lugo.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Cuánto cuesta llenar el depósito en A Coruña (y cómo pagar menos)</title>
-  <link>https://gasolcitys.com/precio-gasolina/a-coruna/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=a-coruna&amp;utm_content=2026-12-27</link>
-  <guid isPermaLink="false">pin-2026-12-27-a-coruna</guid>
-  <pubDate>Sun, 27 Dec 2026 07:16:16 GMT</pubDate>
-  <description>¿Cuánto cuesta llenar el depósito en la provincia de A Coruña? 50 litros de gasolina 95 salen por 59,45 € en la gasolinera más barata, Tns Motor (Poligono Calle C, 21, Culleredo), y por 71,20 € a precio medio. Con diésel: 68,45 € frente a 80,50 €. Si llenas dos veces al mes, ahorras unos 282 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 288 gasolineras de A Coruña en GasolCitys. Precios oficiales del 27 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/a-coruna.png" length="229863" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-27/a-coruna.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>
