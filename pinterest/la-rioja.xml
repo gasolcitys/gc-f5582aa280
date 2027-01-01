@@ -6,7 +6,7 @@
 <atom:link href="https://gasolcitys.com/pinterest/la-rioja.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de La Rioja, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Thu, 31 Dec 2026 07:16:33 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 07:16:16 GMT</lastBuildDate>
 <item>
   <title>Dónde repostar más barato en La Rioja: gasolineras baratas</title>
   <link>https://gasolcitys.com/precio-gasolina/la-rioja/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=la-rioja&amp;utm_content=2026-12-31</link>
@@ -15,15 +15,6 @@
   <description>Gasolineras baratas en La Rioja: la gasolina 95 más barata está a 1,279 €/l en Beroil (Ctra. N-232, Pk. km 436,9, San Asensio), frente a una media de 1,427 €/l; el diésel más barato, a 1,379 €/l (media 1,594 €/l). Llenar 50 litros en la más barata ahorra 7,40 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de La Rioja hay hasta 0,29 €/l de diferencia. Mira las 85 gasolineras en GasolCitys. Precios oficiales del 31 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/la-rioja.png" length="234806" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-31/la-rioja.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>La Rioja frente al resto de España: precio de la gasolina hoy</title>
-  <link>https://gasolcitys.com/precio-gasolina/la-rioja/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=la-rioja&amp;utm_content=2026-12-28</link>
-  <guid isPermaLink="false">pin-2026-12-28-la-rioja</guid>
-  <pubDate>Mon, 28 Dec 2026 07:04:58 GMT</pubDate>
-  <description>La Rioja ocupa hoy el puesto 9 de 52 en precio de la gasolina 95 (1 es la más barata): 1,418 €/l de media, 1,8 céntimos menos que la media de España (1,436 €/l). Llenar 50 litros cuesta 63,95 € en la más barata de La Rioja y 78,40 € en la más cara: 14,45 € de diferencia por depósito. Compara las 85 gasolineras en GasolCitys. Precios oficiales del 28 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/la-rioja.png" length="163802" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-28/la-rioja.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>
