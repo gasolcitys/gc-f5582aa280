@@ -6,7 +6,16 @@
 <atom:link href="https://gasolcitys.com/pinterest/galicia.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de Galicia, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Fri, 01 Jan 2027 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 07:16:12 GMT</lastBuildDate>
+<item>
+  <title>Precio de la gasolina en Arteixo: estable en un mes</title>
+  <link>https://gasolcitys.com/precio-gasolina/a-coruna/arteixo/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=a-coruna-arteixo&amp;utm_content=2027-01-02</link>
+  <guid isPermaLink="false">pin-2027-01-02-a-coruna-arteixo</guid>
+  <pubDate>Sat, 02 Jan 2027 07:16:12 GMT</pubDate>
+  <description>En Arteixo (A Coruña), la gasolina 95 se mantiene estable en los últimos 35 días: de 1,436 €/l de media el 28 de noviembre a 1,436 €/l hoy. Consejo: compara siempre antes de repostar; hoy la más barata de Arteixo está a 1,319 €/l. Mira la evolución y las 12 gasolineras en GasolCitys. Precios oficiales del 2 de enero.</description>
+  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2027-01-02/a-coruna-arteixo.png" length="185625" type="image/png"/>
+  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2027-01-02/a-coruna-arteixo.png" medium="image" type="image/png" width="1000" height="1500"/>
+</item>
 <item>
   <title>Cómo ahorrar gasolina en A Coruña: 5 trucos que funcionan</title>
   <link>https://gasolcitys.com/precio-gasolina/a-coruna/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=a-coruna&amp;utm_content=2027-01-01</link>
@@ -69,33 +78,6 @@
   <description>Trucos para ahorrar gasolina en la provincia de A Coruña: 1) reposta en Tns Motor (Poligono Calle C, 21, Culleredo), a 1,189 €/l, 0,24 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de A Coruña hay hasta 0,37 €/l de diferencia; 3) anticípate al tráfico y evita acelerones; 4) lleva los neumáticos a la presión correcta; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 30 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/a-coruna.png" length="197821" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/a-coruna.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Cómo pagar menos gasolina en Ourense</title>
-  <link>https://gasolcitys.com/precio-gasolina/ourense/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=ourense&amp;utm_content=2026-12-29</link>
-  <guid isPermaLink="false">pin-2026-12-29-ourense</guid>
-  <pubDate>Tue, 29 Dec 2026 07:16:18 GMT</pubDate>
-  <description>Gasolineras baratas en la provincia de Ourense: la gasolina 95 más barata está a 1,229 €/l en Superfuel (Calle Ricardo Martin Esperanza, 1, San Cibrao das Viñas), frente a una media de 1,440 €/l; el diésel más barato, a 1,399 €/l (media 1,634 €/l). Llenar 50 litros en la más barata ahorra 10,55 € frente a la media. Consejo: compara antes de salir, porque entre gasolineras de Ourense hay hasta 0,33 €/l de diferencia. Mira las 90 gasolineras en GasolCitys. Precios oficiales del 29 de…</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/ourense.png" length="193287" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/ourense.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Cuánto cuesta llenar el depósito en Pontevedra (y cómo pagar menos)</title>
-  <link>https://gasolcitys.com/precio-gasolina/pontevedra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pontevedra&amp;utm_content=2026-12-29</link>
-  <guid isPermaLink="false">pin-2026-12-29-pontevedra</guid>
-  <pubDate>Tue, 29 Dec 2026 07:16:18 GMT</pubDate>
-  <description>¿Cuánto cuesta llenar el depósito en la provincia de Pontevedra? 50 litros de gasolina 95 salen por 62,95 € en la gasolinera más barata, Supeco (Calle Primero de Mayo, S/N, s/n, Vilagarcía de Arousa), y por 71,95 € a precio medio. Con diésel: 71,45 € frente a 81,10 €. Si llenas dos veces al mes, ahorras unos 216 € al año solo eligiendo dónde repostar. Guárdalo para tu próximo viaje y compara las 228 gasolineras de Pontevedra en GasolCitys. Precios oficiales del 29 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/pontevedra.png" length="231688" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/pontevedra.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Dónde echar gasolina 95 más barata en Pontevedra: top 5</title>
-  <link>https://gasolcitys.com/precio-gasolina/pontevedra/pontevedra/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=pontevedra-pontevedra&amp;utm_content=2026-12-29</link>
-  <guid isPermaLink="false">pin-2026-12-29-pontevedra-pontevedra</guid>
-  <pubDate>Tue, 29 Dec 2026 07:16:18 GMT</pubDate>
-  <description>Top 5 de gasolineras con la gasolina 95 más barata en Pontevedra capital: 1) Gvoil, 1,299 €/l; 2) Gvoil, 1,299 €/l; 3) Ballenoil, 1,299 €/l; 4) Petroprix, 1,299 €/l; 5) Plenergy, 1,329 €/l. La media está en 1,419 €/l: llenar 50 litros en la primera ahorra 6,00 €. Guarda el pin y compara las 15 gasolineras de Pontevedra en GasolCitys. Precios oficiales del 29 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/pontevedra-pontevedra.png" length="251846" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/pontevedra-pontevedra.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>

@@ -6,7 +6,7 @@
 <atom:link href="https://gasolcitys.com/pinterest/pais-vasco.xml" rel="self" type="application/rss+xml"/>
 <description>Las gasolineras más baratas de País Vasco, cada día, con los precios oficiales del Ministerio.</description>
 <language>es-ES</language>
-<lastBuildDate>Fri, 01 Jan 2027 07:16:16 GMT</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 07:16:12 GMT</lastBuildDate>
 <item>
   <title>5 trucos para ahorrar gasolina en Álava</title>
   <link>https://gasolcitys.com/precio-gasolina/alava/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=alava&amp;utm_content=2027-01-01</link>
@@ -42,15 +42,6 @@
   <description>Trucos para ahorrar gasolina en la provincia de Álava: 1) reposta en GM Oil (Avenida de los Huetos, 64, Vitoria-Gasteiz), a 1,279 €/l, 0,17 € menos por litro que la media; 2) compara antes de salir: entre gasolineras de Álava hay hasta 0,34 €/l de diferencia; 3) usa el aire acondicionado con moderación; 4) conduce suave y en marchas largas; 5) mira el semáforo de GasolCitys antes de repostar. Guarda este pin y ahorra en cada depósito. Precios oficiales del 30 de diciembre.</description>
   <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/alava.png" length="230913" type="image/png"/>
   <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-30/alava.png" medium="image" type="image/png" width="1000" height="1500"/>
-</item>
-<item>
-  <title>Dónde echar gasolina 95 más barata en Vizcaya: top 5</title>
-  <link>https://gasolcitys.com/precio-gasolina/vizcaya/?utm_source=pinterest&amp;utm_medium=pin&amp;utm_campaign=vizcaya&amp;utm_content=2026-12-29</link>
-  <guid isPermaLink="false">pin-2026-12-29-vizcaya</guid>
-  <pubDate>Tue, 29 Dec 2026 07:16:18 GMT</pubDate>
-  <description>Top 5 de gasolineras con la gasolina 95 más barata en la provincia de Vizcaya: 1) Alcampo en Durango, 1,219 €/l; 2) Petroprix en Mallabia, 1,219 €/l; 3) Eroski en Abadiño, 1,239 €/l; 4) Ballenoil en Berriz, 1,239 €/l; 5) Eroski en Elorrio, 1,243 €/l. La media está en 1,445 €/l: llenar 50 litros en la primera ahorra 11,30 €. Guarda el pin y compara las 131 gasolineras de Vizcaya en GasolCitys. Precios oficiales del 29 de diciembre.</description>
-  <enclosure url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/vizcaya.png" length="261574" type="image/png"/>
-  <media:content url="https://raw.githubusercontent.com/gasolcitys/gc-f5582aa280/pinterest-img/2026-12-29/vizcaya.png" medium="image" type="image/png" width="1000" height="1500"/>
 </item>
 </channel>
 </rss>
